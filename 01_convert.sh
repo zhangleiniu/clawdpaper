@@ -1,6 +1,6 @@
 #!/bin/bash
-# Batch convert all PDFs to Markdown using Marker
-# Run on Ubuntu GPU machine
+# Batch convert all PDFs to Markdown using Marker.
+# Run on the remote GPU machine.
 #
 # Setup (one-time):
 #   pip install marker-pdf
@@ -20,10 +20,14 @@ echo "Input:  $INPUT_DIR"
 echo "Output: $OUTPUT_DIR"
 echo ""
 
-# Marker batch mode — uses GPU automatically if available
-marker "$INPUT_DIR" "$OUTPUT_DIR" \
+marker "$INPUT_DIR" \
+  --output_dir "$OUTPUT_DIR" \
   --workers 4 \
-  --max_files 200
+  --max_files 200 \
+  --skip_existing \
+  --disable_image_extraction \
+  --disable_ocr \
+  --disable_ocr_math
 
 echo ""
 echo "Done. Markdown files saved to $OUTPUT_DIR"
