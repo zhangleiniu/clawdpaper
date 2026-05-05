@@ -1,0 +1,28 @@
+# Secrets — never commit
+.env
+
+# Virtual environment
+.venv/
+venv/
+
+# Pipeline data (input/output) — too large for git
+pdfs/
+markdowns/
+cards/
+all_cards.md
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# macOS
+.DS_Store
+
+# VS Code
+.vscode/
+
+# Logs
+*.log

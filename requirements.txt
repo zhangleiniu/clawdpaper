@@ -1,0 +1,3 @@
+marker-pdf
+google-cloud-aiplatform
+python-dotenv
