@@ -4,34 +4,39 @@ A pipeline for processing academic PDFs into structured literature cards,
 ready for survey writing with an LLM.
 
 ```
-Local machine (PDFs)
-    ↓  00_sync.sh           rsync to remote
-Remote GPU machine
-    ↓  01_convert.sh        Marker:  PDF → Markdown
-    ↓  02_extract.py        Gemini via Vertex AI:  Markdown → structured card
-    ↓  03_merge.py          merge all cards → all_cards.md
-LLM (e.g. Claude)           all_cards.md → survey draft
+pdfs/                  your PDF collection
+papers.csv             manually maintained metadata (title, year, venue, bib_key)
+    ↓  01_convert.sh   Marker:  PDF → Markdown
+    ↓  02_extract.py   Gemini via Vertex AI:  Markdown → card
+    ↓  03_merge.py     cards + papers.csv → all_cards.md
+                         (injects year, venue, bib_key into each card header)
+LLM (e.g. Claude)      all_cards.md → survey draft
+                         (uses bib_key for LaTeX \cite{} references)
 ```
 
-> Clawdpaper is topic-agnostic. The extraction prompt in `prompts/extract.txt`
-> defines what information to pull from each paper — swap it out for any domain.
+> **papers.csv is a required input.** It maps each PDF to its title, year,
+> venue, and LaTeX bib key. Fill it before running `03_merge.py`.
+> This ensures metadata is accurate and citations are ready for LaTeX.
+
+> **Topic-agnostic.** The extraction prompt in `prompts/extract.txt` defines
+> what to pull from each paper. Swap it out for any domain.
+> See `prompts/examples/` for a worked example on GNN-based vulnerability detection.
 
 ---
 
 ## Requirements
 
 - Python 3.10+
-- A remote machine with a GPU (optional but recommended for Marker)
+- A GPU machine (optional but recommended for Marker)
 - A Google Cloud project with Vertex AI enabled
 - `gcloud` CLI installed and authenticated
 
 ---
 
-## Setup
+## Setup (one-time)
 
 ### 1. Clone the repo
 
-On your remote machine:
 ```bash
 git clone https://github.com/your_username/clawdpaper.git
 cd clawdpaper
@@ -44,7 +49,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-> On Ubuntu, if you get an `ensurepip` error, first run:
+> **Ubuntu:** if you get an `ensurepip` error, first run:
 > `sudo apt install python3.12-venv`
 
 ### 3. Install dependencies
@@ -59,8 +64,7 @@ pip install -r requirements.txt
 gcloud auth application-default login
 ```
 
-This sets up Application Default Credentials (ADC) which the script uses automatically.
-You only need to do this once per machine.
+This sets up Application Default Credentials used by `02_extract.py`.
 
 ### 5. Configure environment variables
 
@@ -68,60 +72,84 @@ You only need to do this once per machine.
 cp .env.example .env
 ```
 
-Open `.env` and fill in your values — GCP project, model, and (if syncing from a local
-machine) remote host details. The file is gitignored and will never be committed.
+Edit `.env` and fill in your GCP project details. This file is gitignored.
 
 ---
 
-## Usage
+## Full Workflow
 
-### Step 0 — Sync PDFs to remote machine *(optional)*
+### Step 1 — Place your PDFs
 
-If your PDFs are on a local machine, run the following **on your local machine**:
+Copy all paper PDFs into the `pdfs/` directory.
 
-```bash
-bash 00_sync.sh
+### Step 2 — Fill in papers.csv
+
+Open `papers.csv` and add one row per paper:
+
+```csv
+filename,title,year,venue,bib_key
+li2022vulcnn.pdf,VulCNN: An Image-inspired...,2022,IEEE S&P,li2022vulcnn
 ```
 
-`REMOTE_HOST` and `REMOTE_PATH` are read from `.env` — no need to edit the script.
+- **filename**: must match the exact PDF filename in `pdfs/`
+- **bib_key**: must match the key in your `.bib` file — this is what Claude
+  will use for `\cite{}` references in the survey draft
 
-If you are working directly on the remote machine, skip this step and place PDFs in
-`./pdfs/` directly.
-
-### Step 1 — Convert PDFs to Markdown
+### Step 3 — Convert PDFs to Markdown
 
 ```bash
 source .venv/bin/activate
 bash 01_convert.sh
 ```
 
-Output: `./markdowns/`
+Output: one subdirectory per paper in `./markdowns/`.
 
-### Step 2 — Extract structured info
+### Step 4 — Extract structured cards
 
 ```bash
 python 02_extract.py
 ```
 
-- One `.md` card is produced per paper in `./cards/`
-- Resume-safe: already-processed files are skipped on re-run
-- Failed files are saved as `.error.txt`
+- One `.md` card per paper saved to `./cards/`
+- Resume-safe: already-processed papers are skipped on re-run
+- Code fences in Gemini output are stripped automatically
+- Failed papers are saved as `.error.txt`
 
-### Step 3 — Merge all cards
+### Step 5 — Merge cards
 
 ```bash
 python 03_merge.py
 ```
 
-Output: `./all_cards.md` — ready to upload to your LLM of choice.
+Output: `./all_cards.md`
+
+The script injects metadata (year, venue, bib_key) from `papers.csv` into
+each card header, and prints a token count estimate. If the file exceeds
+~150k tokens, split into batches before uploading to Claude.
+
+### Step 6 — Write the survey with Claude
+
+1. Upload `all_cards.md` to [claude.ai](https://claude.ai)
+2. Follow the prompts in `prompts/claude_survey_prompts.md` in order
+3. Claude will write each section using `\cite{bib_key}` references that map
+   directly to your `.bib` file
 
 ---
 
-## Customizing for a new survey topic
+## Customizing for a New Topic
 
-1. Edit `prompts/extract.txt` with a new extraction schema
-2. Clear old cards: `rm cards/*.md`
-3. Re-run from Step 2
+1. Copy the relevant example prompt to the active location:
+   ```bash
+   cp prompts/examples/extract_gnn_vuln.txt prompts/extract.txt
+   cp prompts/examples/claude_prompts_gnn_vuln.md prompts/claude_survey_prompts.md
+   ```
+   Or edit `prompts/extract.txt` and `prompts/claude_survey_prompts.md` directly.
+
+2. Clear old cards and re-extract:
+   ```bash
+   rm cards/*.md
+   python 02_extract.py
+   ```
 
 ---
 
@@ -129,20 +157,48 @@ Output: `./all_cards.md` — ready to upload to your LLM of choice.
 
 ```
 clawdpaper/
-├── .env                  ← your config and secrets (gitignored)
-├── .env.example          ← template
+├── .env                        ← your config and secrets (gitignored)
+├── .env.example                ← template
 ├── .gitignore
 ├── requirements.txt
-├── 00_sync.sh            ← optional: sync PDFs from local to remote
-├── 01_convert.sh         ← PDF → Markdown (Marker)
-├── 02_extract.py         ← Markdown → structured card (Gemini via Vertex AI)
-├── 03_merge.py           ← merge all cards
+├── papers.csv                  ← paper metadata: title, year, venue, bib_key
+├── 01_convert.sh               ← PDF → Markdown (Marker)
+├── 02_extract.py               ← Markdown → structured card (Gemini/Vertex AI)
+├── 03_merge.py                 ← merge cards + inject metadata → all_cards.md
 ├── prompts/
-│   └── extract.txt       ← extraction prompt (customise per topic)
-├── pdfs/                 ← input PDFs (gitignored)
-├── markdowns/            ← Marker output (gitignored)
-└── cards/                ← Gemini output (gitignored)
+│   ├── extract.txt             ← active extraction prompt (customise per topic)
+│   ├── claude_survey_prompts.md← active Claude writing prompts
+│   └── examples/
+│       ├── extract_gnn_vuln.txt
+│       └── claude_prompts_gnn_vuln.md
+├── pdfs/                       ← input PDFs (gitignored)
+├── markdowns/                  ← Marker output (gitignored)
+├── cards/                      ← extracted cards (gitignored)
+└── all_cards.md                ← final merged file for Claude (gitignored)
 ```
+
+---
+
+## Advanced: Multi-GPU Conversion
+
+By default, Marker auto-detects and uses available GPUs. For faster conversion
+across multiple GPUs, run one Marker process per GPU using the `--num_chunks`
+flag:
+
+```bash
+# Split work across 2 GPUs in parallel
+CUDA_VISIBLE_DEVICES=0 marker ./pdfs --output_dir ./markdowns \
+  --num_chunks 2 --chunk_idx 0 --workers 8 \
+  --skip_existing --disable_image_extraction --disable_ocr --disable_ocr_math &
+
+CUDA_VISIBLE_DEVICES=1 marker ./pdfs --output_dir ./markdowns \
+  --num_chunks 2 --chunk_idx 1 --workers 8 \
+  --skip_existing --disable_image_extraction --disable_ocr --disable_ocr_math &
+
+wait
+```
+
+Adjust `--workers` per process based on available GPU memory.
 
 ---
 

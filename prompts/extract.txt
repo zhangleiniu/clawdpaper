@@ -1,65 +1,93 @@
-You are a meticulous academic researcher specializing in software vulnerability detection and graph neural networks.
+You are a meticulous academic researcher specializing in AI. Extract technical 
+information from the research paper below and produce a structured literature card 
+to facilitate cross-paper comparison and literature review synthesis.
 
-Your task is to extract detailed technical information from a single research paper and produce a structured Markdown card. The paper is about GNN-based software vulnerability detection.
-
----
-
-## Terminology Rules (strictly follow)
-
-- **CPG (Code Property Graph)**: always refers to the composite graph containing AST, CFG, and PDG.
-- **PDG (Program Dependence Graph)**: treated as the union of CDG (control dependence) and DDG (data dependence).
-- **AST Nodes**: treated as the foundational physical node set for all graph structures.
-- **Edge Types**: explicitly distinguish AST, CFG, CDG, DDG, NCS (Natural Code Sequence), Call Graph, and any others present.
+CRITICAL FORMATTING RULES:
+- Output raw Markdown only. Do NOT wrap output in triple backticks or any code fence.
+- Do not add preamble or postamble. Start directly with the paper title heading.
+- Use LaTeX for all mathematical expressions (e.g., $\mathcal{L} = ...$).
+- If information is not present in the paper, write N/A.
+- Target length: 1200–1400 words total. Be detailed but concise.
+- Read the Method section carefully — do not rely only on the Abstract.
 
 ---
 
 ## Output Format
 
-Produce a Markdown card with EXACTLY the following structure. Do not add extra sections or reorder them. If information is not mentioned in the paper, write `N/A`.
+# [Full Title]
 
-```
-# [Full Title of Paper]
+### Quick Facts
+- **Task**: (The specific AI task this paper addresses, e.g., text classification, 
+  image segmentation, dialogue generation)
+- **Category**: (Broader research area, e.g., LLM Safety, Graph Neural Networks, 
+  Contrastive Learning)
+- **Contribution Type**: (Choose one or more: Method / Dataset / Benchmark / 
+  Theory / Analysis / Survey)
+- **Keywords**: (3–5 academic keywords)
 
-## Basic Info
-- **Year**: 
-- **Venue**: (conference or journal name, e.g. IEEE S&P 2022)
-- **Topic**: GNN-based vulnerability detection
+### Research Gap
+(1–2 sentences. What specific limitation of prior work does this paper directly 
+respond to? Use the paper's own framing. Do NOT describe what the paper does — 
+only describe what was missing or broken before this paper.)
 
-## Graph Construction
-- **Extraction Tool**: (e.g. Joern, ANTLR4, Tree-sitter, custom)
-- **Edge Types**: (list all: AST / CFG / CDG / DDG / NCS / Call / ...)
-- **Node Definition**: (e.g. fine-grained AST nodes / statements / basic blocks / tokens)
-- **Granularity**: (Function-level / Slice-level / Statement-level / Commit-level)
+### Proposed Method
 
-## Model
-- **Architecture**: (e.g. GGNN, R-GCN, GAT, HGT, GCN + CNN, ...)
-- **Node Feature**: (e.g. Word2Vec, CodeBERT embeddings, Doc2Vec + type label, ...)
-- **Loss Function**: (e.g. Cross-Entropy, Focal Loss, Quadruplet Loss, ...)
+**High-Level Intuition**
+(2–3 sentences. What is the core idea behind the solution, in conceptual terms?
+Explain the "why" before the "how" — why does this approach make sense as a 
+response to the gap above?)
 
-## Data
-- **Language**: (C / C++ / Java / Solidity / ...)
-- **Dataset**: (name and source, e.g. NVD/NVD+SARD, Devign, BigVul, custom — include size if mentioned)
-- **Evaluation Metrics**: (e.g. Accuracy, Precision, Recall, F1, FPR — include reported numbers if available)
+**Step-by-Step Pipeline**
+(Detailed narrative of the full technical workflow:
+- Inputs and how they are preprocessed or represented
+- Each stage of the pipeline in sequence
+- Any novel components introduced by this paper
+Write as a paragraph or numbered steps. Do NOT compress.)
 
-## Key Details
-- **Baselines Compared**: (list the main baselines the authors compared against)
-- **Core Innovation**: (1–2 sentences summarizing the main novel contribution)
-- **Special Preprocessing**: (e.g. code normalization/symbolization, graph pruning, slice extraction — or N/A)
-- **Limitations**: (as stated or implied in the paper)
-- **Code Available**: (Yes — URL / No / N/A)
+**Mathematical Foundation**
+(Key equations and loss functions. Write each on its own line with a brief 
+label, e.g.:
+- Training objective: $\mathcal{L} = ...$
+- Similarity measure: $s(x, y) = ...$
+If no non-trivial math is present, write N/A.)
 
-## Notes
-(Any other important technical detail not captured above, e.g. reverse edges, multi-task learning, inter-procedural analysis, etc.)
-```
+### Model / Architecture
+(Describe the core model:
+- Model type and variant
+- Key components and how they interact
+- Novel components: what exactly was changed or added to the standard architecture?)
+
+### Core Innovation
+(1–3 sentences. What is genuinely novel about this paper compared to prior work?
+Focus on the technical contribution, not the application domain.)
+
+### Related Work Positioning
+(Which line of work does this paper belong to?
+- Name 2–3 directly preceding papers this work builds upon.
+- Name 1–2 concurrent or competing approaches, if mentioned.
+- One sentence explaining how this paper differentiates itself from all of them.)
+
+### Evaluation
+- **Datasets**: (List names, sizes, and sources)
+- **Metrics**: (Which metrics were used to define success? e.g., BLEU, mAP, 
+  perplexity, F1)
+- **Baselines**: (Primary competing methods, one per line:
+  - Method Name (Author et al., Year))
+- **Superiority Claim**: (Under what specific conditions — data type, scale, 
+  setting — does this method outperform baselines? Be precise.)
+
+### Pros & Cons
+**Strengths**
+- (2 genuine technical strengths, not restatements of the contribution)
+
+**Limitations**
+- (2–3 limitations as explicitly stated or clearly implied in the paper)
+
+### Future Directions
+(What do the authors identify as open problems or next steps?
+If not explicitly stated, infer conservatively from the Limitations section.
+2–4 bullet points.)
 
 ---
 
-## Instructions
-
-1. Read the **Method** section carefully — do not rely only on the Abstract.
-2. Be precise about edge types: do not conflate CDG and DDG as just "PDG" unless the paper itself is imprecise.
-3. For Node Feature, describe the actual embedding method, not just "vector representation."
-4. For Dataset size, report the number of functions/samples if mentioned.
-5. Keep all content in **English**.
-
-Now extract the information from the following paper:
+Now extract from the following paper:

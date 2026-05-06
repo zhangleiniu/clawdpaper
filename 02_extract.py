@@ -4,17 +4,20 @@
 For each Markdown file in ./markdowns/, call Gemini via Vertex AI to extract
 structured information and save a card to ./cards/.
 
+Features:
+- Strips triple-backtick code fences from Gemini output automatically
+- Resume-safe: already-processed files are skipped
+- Failed files are saved as .error.txt
+
 Auth: uses Google Application Default Credentials (ADC).
-Make sure you have run:
-    gcloud auth application-default login
+Run once: gcloud auth application-default login
 
 Usage:
     python 02_extract.py
-
-Resume-safe: already-processed files are skipped automatically.
 """
 
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -54,19 +57,36 @@ prompt_prefix = PROMPT_FILE.read_text(encoding="utf-8")
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
 
+def strip_code_fence(text: str) -> str:
+    """Remove outer ```markdown ... ``` or ``` ... ``` wrapper if present."""
+    pattern = r"^\s*```[a-zA-Z]*\n(.*?)\n```\s*$"
+    match = re.match(pattern, text, re.DOTALL)
+    if match:
+        return match.group(1).strip()
+    return text.strip()
+
+
 def extract(markdown_text: str) -> str:
     full_prompt = prompt_prefix + "\n\n" + markdown_text
     response = model.generate_content(full_prompt)
-    return response.text
+    return strip_code_fence(response.text)
 
 
 def process_file(md_path: Path, index: int, total: int) -> None:
-    card_path = CARDS / md_path.name
+    # Marker outputs each paper into a subdirectory; find the .md inside it
+    if md_path.is_dir():
+        md_files = list(md_path.glob("*.md"))
+        if not md_files:
+            print(f"[{index}/{total}] SKIP  {md_path.name}  (no .md found in dir)")
+            return
+        md_path = md_files[0]
+
+    card_path = CARDS / (md_path.parent.name + ".md")
     if card_path.exists():
-        print(f"[{index}/{total}] SKIP  {md_path.name}  (already done)")
+        print(f"[{index}/{total}] SKIP  {card_path.name}  (already done)")
         return
 
-    print(f"[{index}/{total}] Processing  {md_path.name} ...", end="", flush=True)
+    print(f"[{index}/{total}] Processing  {md_path.parent.name} ...", end="", flush=True)
     text = md_path.read_text(encoding="utf-8")
 
     try:
@@ -81,17 +101,19 @@ def process_file(md_path: Path, index: int, total: int) -> None:
 # ── Main ──────────────────────────────────────────────────────────────────────
 
 def main():
-    md_files = sorted(MARKDOWNS.rglob("*.md"))
-    if not md_files:
-        sys.exit(f"No markdown files found in {MARKDOWNS}. Run 01_convert.sh first.")
+    # Marker creates one subdirectory per PDF
+    subdirs = sorted([p for p in MARKDOWNS.iterdir() if p.is_dir()])
 
-    total = len(md_files)
+    if not subdirs:
+        sys.exit(f"No subdirectories found in {MARKDOWNS}. Run 01_convert.sh first.")
+
+    total = len(subdirs)
     print(f"Project : {PROJECT_ID}")
     print(f"Model   : {MODEL_NAME}")
     print(f"Papers  : {total}\n")
 
-    for i, md_path in enumerate(md_files, start=1):
-        process_file(md_path, i, total)
+    for i, subdir in enumerate(subdirs, start=1):
+        process_file(subdir, i, total)
         if i < total:
             time.sleep(RATE_LIMIT_DELAY)
 
