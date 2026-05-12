@@ -11,7 +11,7 @@ PROMPT 0 — Upload & Context Setting
 
 I am writing an academic survey paper on GNN-based software vulnerability
 detection. I have attached a file containing structured literature cards for
-71 papers. Each card was extracted from a full paper and follows a consistent
+70 papers. Each card was extracted from a full paper and follows a consistent
 schema covering graph construction, model architecture, datasets, and results.
 
 Each card header contains a "Cite as" field with a LaTeX bib key, for example:
@@ -32,7 +32,7 @@ Do not begin any analysis yet.
 PROMPT 1 — Taxonomy & Classification
 ================================================================================
 
-Please analyze all 71 papers and classify them into a taxonomy.
+Please analyze all 70 papers and classify them into a taxonomy.
 
 Level 1 — by PRIMARY GRAPH TYPE:
 - AST-based
@@ -58,7 +58,7 @@ short paragraph summarizing dominant trends.
 PROMPT 2 — Comparison Table (11 columns)
 ================================================================================
 
-Generate a complete comparison table covering all 71 papers with exactly
+Generate a complete comparison table covering all 70 papers with exactly
 these 11 columns:
 
 | Year | Full Title | Extraction Tool | Edge Types | Node Definition |
@@ -77,7 +77,7 @@ Rules:
 PROMPT 3 — Section: Graph Construction
 ================================================================================
 
-Based on the 71 papers, write the "Graph Construction" section of the survey.
+Based on the 70 papers, write the "Graph Construction" section of the survey.
 
 Cover:
 1. Overview of graph representation approaches (AST, CFG, PDG, CPG, custom)
@@ -97,7 +97,7 @@ Write in continuous prose. Do not use bullet points.
 PROMPT 4 — Section: GNN Architectures
 ================================================================================
 
-Based on the 71 papers, write the "Deep Learning Models" section.
+Based on the 70 papers, write the "Deep Learning Models" section.
 
 Cover:
 1. Why GNNs were adopted for this task over CNNs/RNNs
@@ -116,7 +116,7 @@ Write in continuous prose. Do not use bullet points.
 PROMPT 5 — Section: Datasets & Evaluation
 ================================================================================
 
-Based on the 71 papers, write the "Datasets and Evaluation" section.
+Based on the 70 papers, write the "Datasets and Evaluation" section.
 
 Cover:
 1. Overview of datasets: NVD/NVD+SARD, Devign, BigVul, D2A, custom datasets
@@ -135,7 +135,7 @@ Write in continuous prose. Do not use bullet points.
 PROMPT 6 — Section: Discussion & Future Directions
 ================================================================================
 
-Based on your full analysis of the 71 papers, write the "Discussion and
+Based on your full analysis of the 70 papers, write the "Discussion and
 Future Directions" section.
 
 Address:
@@ -161,7 +161,7 @@ PROMPT 7 — Consistency Check
 
 Final consistency check across everything produced in this conversation:
 
-1. Are all 71 papers represented in the comparison table?
+1. Are all 70 papers represented in the comparison table?
 2. Are there any \cite{} keys in the written sections that do NOT appear
    in the card headers? (These are hallucinations — list them.)
 3. Are there factual contradictions between the table and written sections

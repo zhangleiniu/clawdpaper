@@ -1,8 +1,8 @@
 """
 02_extract.py
 -------------
-For each Markdown file in ./markdowns/, call Gemini via Vertex AI to extract
-structured information and save a card to ./cards/.
+For each Markdown file in topics/<topic>/markdowns/, call Gemini via Vertex AI
+to extract structured information and save a card to topics/<topic>/cards/.
 
 Features:
 - Strips triple-backtick code fences from Gemini output automatically
@@ -13,9 +13,10 @@ Auth: uses Google Application Default Credentials (ADC).
 Run once: gcloud auth application-default login
 
 Usage:
-    python 02_extract.py
+    python 02_extract.py --topic <name>
 """
 
+import argparse
 import os
 import re
 import sys
@@ -28,15 +29,23 @@ from vertexai.generative_models import GenerativeModel
 
 load_dotenv()
 
+# ── Args ──────────────────────────────────────────────────────────────────────
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--topic", required=True,
+                    help="Topic name under topics/ to process (e.g. vul)")
+args = parser.parse_args()
+
 # ── Config ────────────────────────────────────────────────────────────────────
 
-PROJECT_ID  = os.getenv("GCP_PROJECT_ID")
-LOCATION    = os.getenv("GCP_LOCATION", "us-central1")
-MODEL_NAME  = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+PROJECT_ID = os.getenv("GCP_PROJECT_ID")
+LOCATION   = os.getenv("GCP_LOCATION", "us-central1")
+MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
 
-MARKDOWNS   = Path("./markdowns")
-CARDS       = Path("./cards")
-PROMPT_FILE = Path("./prompts/extract.txt")
+BASE        = Path(f"./topics/{args.topic}")
+MARKDOWNS   = BASE / "markdowns"
+CARDS       = BASE / "cards"
+PROMPT_FILE = BASE / "prompts" / "extract.txt"
 
 RATE_LIMIT_DELAY = 2  # seconds between requests
 
@@ -45,10 +54,13 @@ RATE_LIMIT_DELAY = 2  # seconds between requests
 if not PROJECT_ID:
     sys.exit("Error: GCP_PROJECT_ID not found. Check your .env file.")
 
+if not BASE.exists():
+    sys.exit(f"Error: topic directory not found: {BASE}")
+
 vertexai.init(project=PROJECT_ID, location=LOCATION)
 model = GenerativeModel(MODEL_NAME)
 
-CARDS.mkdir(exist_ok=True)
+CARDS.mkdir(parents=True, exist_ok=True)
 
 if not PROMPT_FILE.exists():
     sys.exit(f"Error: prompt file not found at {PROMPT_FILE}")
@@ -101,13 +113,13 @@ def process_file(md_path: Path, index: int, total: int) -> None:
 # ── Main ──────────────────────────────────────────────────────────────────────
 
 def main():
-    # Marker creates one subdirectory per PDF
     subdirs = sorted([p for p in MARKDOWNS.iterdir() if p.is_dir()])
 
     if not subdirs:
         sys.exit(f"No subdirectories found in {MARKDOWNS}. Run 01_convert.sh first.")
 
     total = len(subdirs)
+    print(f"Topic   : {args.topic}")
     print(f"Project : {PROJECT_ID}")
     print(f"Model   : {MODEL_NAME}")
     print(f"Papers  : {total}\n")

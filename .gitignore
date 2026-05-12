@@ -5,11 +5,11 @@
 .venv/
 venv/
 
-# Pipeline data (input/output) — too large for git
-pdfs/
-markdowns/
-cards/
-all_cards.md
+# Per-topic pipeline data (too large for git)
+topics/*/pdfs/
+topics/*/markdowns/
+topics/*/cards/
+topics/*/all_cards.md
 
 # Python
 __pycache__/

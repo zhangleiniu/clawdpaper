@@ -1,24 +1,20 @@
 """
 03_merge.py
 -----------
-Merge all card files in ./cards/ into a single Markdown file for Claude.
-Metadata (title, year, venue, bib_key) is injected from papers.csv.
+Merge all card files in topics/<topic>/cards/ into a single Markdown file.
+Metadata (title, year, venue, bib_key) is injected from topics/<topic>/papers.csv.
 
 The bib_key field maps directly to your .bib file entries, allowing Claude
-to write LaTeX-ready citations like \cite{li2022vulcnn}.
+to write LaTeX-ready citations like \\cite{li2022vulcnn}.
 
 Usage:
-    python 03_merge.py
-    python 03_merge.py --output my_merged.md
+    python 03_merge.py --topic <name>
+    python 03_merge.py --topic <name> --output /path/to/output.md
 """
 
 import argparse
 import csv
 from pathlib import Path
-
-CARDS   = Path("./cards")
-CSV     = Path("./papers.csv")
-OUTPUT  = Path("./all_cards.md")
 
 
 def load_metadata(csv_path: Path) -> dict:
@@ -53,22 +49,22 @@ def build_card(card_file: Path, meta: dict) -> str:
         return f"> **File**: {card_file.name}  *(not in papers.csv — add to get bib_key)*\n\n" + content
 
 
-def main(output_path: Path) -> None:
-    card_files = sorted(CARDS.glob("*.md"))
+def main(cards_dir: Path, csv_path: Path, output_path: Path) -> None:
+    card_files = sorted(cards_dir.glob("*.md"))
     if not card_files:
-        print(f"No card files found in {CARDS}.")
+        print(f"No card files found in {cards_dir}.")
         return
 
-    metadata = load_metadata(CSV)
+    metadata = load_metadata(csv_path)
     if metadata:
-        print(f"Loaded metadata for {len(metadata)} papers from {CSV}")
+        print(f"Loaded metadata for {len(metadata)} papers from {csv_path}")
         missing = [f.stem for f in card_files if f.stem not in metadata]
         if missing:
             print(f"Warning: {len(missing)} card(s) not in papers.csv:")
             for m in missing:
                 print(f"  - {m}")
     else:
-        print(f"Warning: {CSV} not found or empty — metadata will not be injected.")
+        print(f"Warning: {csv_path} not found or empty — metadata will not be injected.")
 
     print(f"Merging {len(card_files)} cards → {output_path}")
 
@@ -93,6 +89,15 @@ def main(output_path: Path) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--output", type=Path, default=OUTPUT)
+    parser.add_argument("--topic", required=True,
+                        help="Topic name under topics/ to process (e.g. vul)")
+    parser.add_argument("--output", type=Path, default=None,
+                        help="Override output file path")
     args = parser.parse_args()
-    main(args.output)
+
+    base   = Path(f"./topics/{args.topic}")
+    cards  = base / "cards"
+    csv_p  = base / "papers.csv"
+    output = args.output or base / "all_cards.md"
+
+    main(cards, csv_p, output)
