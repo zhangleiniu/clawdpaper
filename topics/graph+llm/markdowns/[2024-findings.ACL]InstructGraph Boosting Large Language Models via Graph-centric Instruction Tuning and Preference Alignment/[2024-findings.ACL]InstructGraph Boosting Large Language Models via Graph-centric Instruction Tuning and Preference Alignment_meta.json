@@ -1,0 +1,1759 @@
+{
+  "table_of_contents": [
+    {
+      "title": "InstructGraph: Boosting Large Language Models via Graph-centric\nInstruction Tuning and Preference Alignment",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          103.6015625,
+          77.7041015625
+        ],
+        [
+          524.9921875,
+          77.7041015625
+        ],
+        [
+          524.9921875,
+          115.61492919921875
+        ],
+        [
+          103.6015625,
+          115.61492919921875
+        ]
+      ]
+    },
+    {
+      "title": "Abstract",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          157.1484375,
+          222.1624755859375
+        ],
+        [
+          202.2403106689453,
+          222.1624755859375
+        ],
+        [
+          202.2403106689453,
+          234.11822509765625
+        ],
+        [
+          157.1484375,
+          234.11822509765625
+        ]
+      ]
+    },
+    {
+      "title": "1 Introduction",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          70.42578125,
+          517.8531494140625
+        ],
+        [
+          153.67434692382812,
+          517.8531494140625
+        ],
+        [
+          153.67434692382812,
+          529.8089599609375
+        ],
+        [
+          70.42578125,
+          529.8089599609375
+        ]
+      ]
+    },
+    {
+      "title": "2 Methodology",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          304.111328125,
+          397.0260925292969
+        ],
+        [
+          391.1619567871094,
+          397.0260925292969
+        ],
+        [
+          391.1619567871094,
+          408.9819030761719
+        ],
+        [
+          304.111328125,
+          408.9819030761719
+        ]
+      ]
+    },
+    {
+      "title": "2.1 Notation",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          306.1443176269531,
+          482.2587890625
+        ],
+        [
+          372.5,
+          482.2587890625
+        ],
+        [
+          372.5,
+          495.2060546875
+        ],
+        [
+          306.1443176269531,
+          495.2060546875
+        ]
+      ]
+    },
+    {
+      "title": "2.2 Graph Input Engineering",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          304.693359375,
+          650.0009765625
+        ],
+        [
+          450.118896484375,
+          650.0009765625
+        ],
+        [
+          450.118896484375,
+          661.5703277587891
+        ],
+        [
+          304.693359375,
+          661.5703277587891
+        ]
+      ]
+    },
+    {
+      "title": "2.3 Graph Instruction Tuning",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          68.6796875,
+          679.6025390625
+        ],
+        [
+          216.8603057861328,
+          679.6025390625
+        ],
+        [
+          216.8603057861328,
+          691.829833984375
+        ],
+        [
+          68.6796875,
+          691.829833984375
+        ]
+      ]
+    },
+    {
+      "title": "2.4 Graph Preference Alignment",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          69.84375,
+          508.5712890625
+        ],
+        [
+          230.748291015625,
+          508.5712890625
+        ],
+        [
+          230.748291015625,
+          520.4953308105469
+        ],
+        [
+          69.84375,
+          520.4953308105469
+        ]
+      ]
+    },
+    {
+      "title": "3 Experiments",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          304.693359375,
+          618.6001892089844
+        ],
+        [
+          389.16534423828125,
+          618.6001892089844
+        ],
+        [
+          389.16534423828125,
+          630.5559844970703
+        ],
+        [
+          304.693359375,
+          630.5559844970703
+        ]
+      ]
+    },
+    {
+      "title": "3.1 Implementation Settings",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          304.693359375,
+          686.1806640625
+        ],
+        [
+          444.962890625,
+          686.1806640625
+        ],
+        [
+          444.962890625,
+          699.5992126464844
+        ],
+        [
+          304.693359375,
+          699.5992126464844
+        ]
+      ]
+    },
+    {
+      "title": "3.2 Main Results on Graph Instruction Tasks",
+      "heading_level": null,
+      "page_id": 5,
+      "polygon": [
+        [
+          70.42578125,
+          561.1962890625
+        ],
+        [
+          288.6784973144531,
+          561.1962890625
+        ],
+        [
+          288.6784973144531,
+          572.3928833007812
+        ],
+        [
+          70.42578125,
+          572.3928833007812
+        ]
+      ]
+    },
+    {
+      "title": "3.3 Effectiveness of Graph Generation",
+      "heading_level": null,
+      "page_id": 5,
+      "polygon": [
+        [
+          304.984375,
+          641.9382476806641
+        ],
+        [
+          491.9792175292969,
+          641.9382476806641
+        ],
+        [
+          491.9792175292969,
+          652.87890625
+        ],
+        [
+          304.984375,
+          652.87890625
+        ]
+      ]
+    },
+    {
+      "title": "3.4 Main Results on Graph Preference Tasks",
+      "heading_level": null,
+      "page_id": 6,
+      "polygon": [
+        [
+          306.144287109375,
+          323.5615234375
+        ],
+        [
+          521.7188720703125,
+          323.5615234375
+        ],
+        [
+          521.7188720703125,
+          335.93408203125
+        ],
+        [
+          306.144287109375,
+          335.93408203125
+        ]
+      ]
+    },
+    {
+      "title": "3.5 Effectiveness of Thought Planning",
+      "heading_level": null,
+      "page_id": 6,
+      "polygon": [
+        [
+          305.56640625,
+          732.2275390625
+        ],
+        [
+          490.65234375,
+          732.2275390625
+        ],
+        [
+          490.65234375,
+          744.0504455566406
+        ],
+        [
+          305.56640625,
+          744.0504455566406
+        ]
+      ]
+    },
+    {
+      "title": "3.6 Ablation Study",
+      "heading_level": null,
+      "page_id": 7,
+      "polygon": [
+        [
+          70.42578125,
+          452.0897521972656
+        ],
+        [
+          166.0322723388672,
+          452.0897521972656
+        ],
+        [
+          166.0322723388672,
+          462.9994201660156
+        ],
+        [
+          70.42578125,
+          462.9994201660156
+        ]
+      ]
+    },
+    {
+      "title": "4 Further Analysis",
+      "heading_level": null,
+      "page_id": 7,
+      "polygon": [
+        [
+          69.84375,
+          683.8194274902344
+        ],
+        [
+          175.7734375,
+          683.8194274902344
+        ],
+        [
+          175.7734375,
+          695.7752227783203
+        ],
+        [
+          69.84375,
+          695.7752227783203
+        ]
+      ]
+    },
+    {
+      "title": "4.1 Effectiveness on General Preference Tasks",
+      "heading_level": null,
+      "page_id": 7,
+      "polygon": [
+        [
+          68.6796875,
+          705.9150390625
+        ],
+        [
+          289.8515625,
+          705.9150390625
+        ],
+        [
+          289.8515625,
+          717.1231002807617
+        ],
+        [
+          68.6796875,
+          717.1231002807617
+        ]
+      ]
+    },
+    {
+      "title": "4.2 Performance on General NLP Tasks",
+      "heading_level": null,
+      "page_id": 7,
+      "polygon": [
+        [
+          306.1443176269531,
+          580.9306640625
+        ],
+        [
+          499.3828125,
+          580.9306640625
+        ],
+        [
+          499.3828125,
+          594.240966796875
+        ],
+        [
+          306.1443176269531,
+          594.240966796875
+        ]
+      ]
+    },
+    {
+      "title": "5 Related Work",
+      "heading_level": null,
+      "page_id": 8,
+      "polygon": [
+        [
+          69.552734375,
+          72.359375
+        ],
+        [
+          159.95114135742188,
+          72.359375
+        ],
+        [
+          159.95114135742188,
+          85.0487060546875
+        ],
+        [
+          69.552734375,
+          85.0487060546875
+        ]
+      ]
+    },
+    {
+      "title": "5.1 LLMs for Graph Learning",
+      "heading_level": null,
+      "page_id": 8,
+      "polygon": [
+        [
+          69.84375,
+          94.9716796875
+        ],
+        [
+          220.13320922851562,
+          94.9716796875
+        ],
+        [
+          220.13320922851562,
+          106.306640625
+        ],
+        [
+          69.84375,
+          106.306640625
+        ]
+      ]
+    },
+    {
+      "title": "5.2 Hallucination in LLMs",
+      "heading_level": null,
+      "page_id": 8,
+      "polygon": [
+        [
+          70.134765625,
+          448.2665710449219
+        ],
+        [
+          202.7104949951172,
+          448.2665710449219
+        ],
+        [
+          202.7104949951172,
+          459.1762390136719
+        ],
+        [
+          70.134765625,
+          459.1762390136719
+        ]
+      ]
+    },
+    {
+      "title": "5.3 Parameter-Efficient Learning Study",
+      "heading_level": null,
+      "page_id": 8,
+      "polygon": [
+        [
+          69.26171875,
+          732.2275390625
+        ],
+        [
+          263.66015625,
+          732.2275390625
+        ],
+        [
+          263.66015625,
+          744.2964630126953
+        ],
+        [
+          69.26171875,
+          744.2964630126953
+        ]
+      ]
+    },
+    {
+      "title": "6 Conclusion",
+      "heading_level": null,
+      "page_id": 8,
+      "polygon": [
+        [
+          304.40234375,
+          482.2587890625
+        ],
+        [
+          381.21478271484375,
+          482.2587890625
+        ],
+        [
+          381.21478271484375,
+          495.5752258300781
+        ],
+        [
+          304.40234375,
+          495.5752258300781
+        ]
+      ]
+    },
+    {
+      "title": "Limitations",
+      "heading_level": null,
+      "page_id": 9,
+      "polygon": [
+        [
+          69.84375,
+          71.9482421875
+        ],
+        [
+          129.9779510498047,
+          71.9482421875
+        ],
+        [
+          129.9779510498047,
+          85.0487060546875
+        ],
+        [
+          69.84375,
+          85.0487060546875
+        ]
+      ]
+    },
+    {
+      "title": "Social Impact and Ethics",
+      "heading_level": null,
+      "page_id": 9,
+      "polygon": [
+        [
+          68.970703125,
+          293.9599609375
+        ],
+        [
+          198.06622314453125,
+          293.9599609375
+        ],
+        [
+          198.06622314453125,
+          306.11669921875
+        ],
+        [
+          68.970703125,
+          306.11669921875
+        ]
+      ]
+    },
+    {
+      "title": "Acknowledgement",
+      "heading_level": null,
+      "page_id": 9,
+      "polygon": [
+        [
+          70.42578125,
+          461.03033447265625
+        ],
+        [
+          165.04429626464844,
+          461.03033447265625
+        ],
+        [
+          165.04429626464844,
+          472.98614501953125
+        ],
+        [
+          70.42578125,
+          472.98614501953125
+        ]
+      ]
+    },
+    {
+      "title": "References",
+      "heading_level": null,
+      "page_id": 9,
+      "polygon": [
+        [
+          69.26171875,
+          571.0634765625
+        ],
+        [
+          126.40316772460938,
+          571.0634765625
+        ],
+        [
+          126.40316772460938,
+          584.7947082519531
+        ],
+        [
+          69.26171875,
+          584.7947082519531
+        ]
+      ]
+    },
+    {
+      "title": "A Details of the InstructGraph Corpus",
+      "heading_level": null,
+      "page_id": 13,
+      "polygon": [
+        [
+          306.144287109375,
+          712.4931640625
+        ],
+        [
+          512.5850830078125,
+          712.4931640625
+        ],
+        [
+          512.5850830078125,
+          725.2726974487305
+        ],
+        [
+          306.144287109375,
+          725.2726974487305
+        ]
+      ]
+    },
+    {
+      "title": "A.1 Instruction Tuning Dataset",
+      "heading_level": null,
+      "page_id": 14,
+      "polygon": [
+        [
+          69.84375,
+          495.4150390625
+        ],
+        [
+          223.5042724609375,
+          495.4150390625
+        ],
+        [
+          223.5042724609375,
+          508.0666809082031
+        ],
+        [
+          69.84375,
+          508.0666809082031
+        ]
+      ]
+    },
+    {
+      "title": "A.2 Preference Alignment Dataset",
+      "heading_level": null,
+      "page_id": 16,
+      "polygon": [
+        [
+          305.56640625,
+          505.2822265625
+        ],
+        [
+          472.6800231933594,
+          505.2822265625
+        ],
+        [
+          472.6800231933594,
+          517.0921630859375
+        ],
+        [
+          305.56640625,
+          517.0921630859375
+        ]
+      ]
+    },
+    {
+      "title": "B Further Analysis",
+      "heading_level": null,
+      "page_id": 16,
+      "polygon": [
+        [
+          304.40234375,
+          682.8916015625
+        ],
+        [
+          412.7541809082031,
+          682.8916015625
+        ],
+        [
+          412.7541809082031,
+          695.8482360839844
+        ],
+        [
+          304.40234375,
+          695.8482360839844
+        ]
+      ]
+    },
+    {
+      "title": "B.1 Effectiveness of Code Format Graph",
+      "heading_level": null,
+      "page_id": 16,
+      "polygon": [
+        [
+          304.40234375,
+          705.9150390625
+        ],
+        [
+          502.9106750488281,
+          705.9150390625
+        ],
+        [
+          502.9106750488281,
+          717.1561050415039
+        ],
+        [
+          304.40234375,
+          717.1561050415039
+        ]
+      ]
+    },
+    {
+      "title": "B.2 Effectiveness of Different Backbones",
+      "heading_level": null,
+      "page_id": 17,
+      "polygon": [
+        [
+          306.144287109375,
+          571.0634765625
+        ],
+        [
+          502.6815490722656,
+          571.0634765625
+        ],
+        [
+          502.6815490722656,
+          582.0673828125
+        ],
+        [
+          306.144287109375,
+          582.0673828125
+        ]
+      ]
+    },
+    {
+      "title": "B.3 Human Evaluation",
+      "heading_level": null,
+      "page_id": 18,
+      "polygon": [
+        [
+          70.85653686523438,
+          257.369140625
+        ],
+        [
+          185.9314727783203,
+          257.369140625
+        ],
+        [
+          185.9314727783203,
+          269.75970458984375
+        ],
+        [
+          70.85653686523438,
+          269.75970458984375
+        ]
+      ]
+    }
+  ],
+  "page_stats": [
+    {
+      "page_id": 0,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          317
+        ],
+        [
+          "Line",
+          99
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "Footnote",
+          3
+        ],
+        [
+          "PageFooter",
+          2
+        ],
+        [
+          "Reference",
+          2
+        ],
+        [
+          "Picture",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 1,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          704
+        ],
+        [
+          "Line",
+          273
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "Reference",
+          3
+        ],
+        [
+          "Footnote",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 2,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          662
+        ],
+        [
+          "Line",
+          236
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "Reference",
+          3
+        ],
+        [
+          "Footnote",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "Equation",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 3,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          595
+        ],
+        [
+          "Line",
+          139
+        ],
+        [
+          "TableCell",
+          55
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ],
+        [
+          "Reference",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 4,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          684
+        ],
+        [
+          "TableCell",
+          248
+        ],
+        [
+          "Line",
+          152
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "Equation",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "Reference",
+          2
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "Footnote",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 5,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          466
+        ],
+        [
+          "Line",
+          156
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "Reference",
+          3
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "Footnote",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 6,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          303
+        ],
+        [
+          "TableCell",
+          160
+        ],
+        [
+          "Line",
+          83
+        ],
+        [
+          "Text",
+          4
+        ],
+        [
+          "Table",
+          3
+        ],
+        [
+          "Caption",
+          3
+        ],
+        [
+          "TableGroup",
+          3
+        ],
+        [
+          "Reference",
+          3
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 7,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          320
+        ],
+        [
+          "TableCell",
+          103
+        ],
+        [
+          "Line",
+          90
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "Reference",
+          5
+        ],
+        [
+          "SectionHeader",
+          4
+        ],
+        [
+          "Footnote",
+          3
+        ],
+        [
+          "Table",
+          2
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "TableGroup",
+          2
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 8,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          329
+        ],
+        [
+          "Line",
+          97
+        ],
+        [
+          "SectionHeader",
+          5
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "Reference",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "Footnote",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 9,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          223
+        ],
+        [
+          "Line",
+          106
+        ],
+        [
+          "Text",
+          13
+        ],
+        [
+          "Reference",
+          9
+        ],
+        [
+          "SectionHeader",
+          4
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 10,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          254
+        ],
+        [
+          "Line",
+          113
+        ],
+        [
+          "ListItem",
+          19
+        ],
+        [
+          "Reference",
+          19
+        ],
+        [
+          "ListGroup",
+          2
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 11,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          256
+        ],
+        [
+          "Line",
+          115
+        ],
+        [
+          "ListItem",
+          18
+        ],
+        [
+          "Reference",
+          17
+        ],
+        [
+          "ListGroup",
+          2
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 12,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          255
+        ],
+        [
+          "Line",
+          115
+        ],
+        [
+          "ListItem",
+          16
+        ],
+        [
+          "Reference",
+          16
+        ],
+        [
+          "ListGroup",
+          2
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 13,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          250
+        ],
+        [
+          "Line",
+          109
+        ],
+        [
+          "ListItem",
+          19
+        ],
+        [
+          "Reference",
+          19
+        ],
+        [
+          "ListGroup",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "Text",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 14,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          327
+        ],
+        [
+          "TableCell",
+          255
+        ],
+        [
+          "Line",
+          76
+        ],
+        [
+          "ListItem",
+          4
+        ],
+        [
+          "Text",
+          3
+        ],
+        [
+          "Reference",
+          2
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 15,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          301
+        ],
+        [
+          "Line",
+          108
+        ],
+        [
+          "TableCell",
+          67
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "ListItem",
+          2
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ],
+        [
+          "Reference",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 16,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          256
+        ],
+        [
+          "Line",
+          96
+        ],
+        [
+          "TableCell",
+          25
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "ListItem",
+          4
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "Reference",
+          2
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 17,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          638
+        ],
+        [
+          "Line",
+          202
+        ],
+        [
+          "TableCell",
+          12
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "Text",
+          2
+        ],
+        [
+          "Reference",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 18,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          55
+        ],
+        [
+          "Line",
+          29
+        ],
+        [
+          "Text",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    }
+  ],
+  "debug_data_path": "debug_data/[2024-findings.ACL]InstructGraph Boosting Large Language Models via Graph-centric Instruction Tuning and Preference Alignment"
+}

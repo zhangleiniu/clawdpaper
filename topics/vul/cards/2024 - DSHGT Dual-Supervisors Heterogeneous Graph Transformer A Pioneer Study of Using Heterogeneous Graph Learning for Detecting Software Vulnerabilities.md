@@ -1,0 +1,34 @@
+# DSHGT : Dual-Supervisors Heterogeneous Graph Transformer—A Pioneer Study of Using Heterogeneous Graph Learning for Detecting Software Vulnerabilities
+
+### Quick Facts
+- **Task**: Software vulnerability detection
+- **Granularity**: Method-level (function-level)
+- **Metrics reported**: Accuracy (Average 88.05% on SARD, up to ~94%), F1 (Average 88.35% on SARD), Precision, Recall
+
+### Data
+- **Language(s) of data**: C / C++ / Java / PHP (Transferability evaluated from C/C++ to Java and PHP)
+- **Dataset(s)**: SARD (Software Assurance Reference Dataset) for synthetic programs spanning 22 diverse CWE categories. Real-world projects: FFmpeg (4,981 vulnerable / 4,788 non-vulnerable), QEMU (7,479 vulnerable / 10,070 non-vulnerable), and Wireshark (637 vulnerable / 2,635 non-vulnerable).
+- **Notes**: Vulnerability labels in the real-world datasets are extracted automatically based on Vulnerability Fix Commits (VFCs) and non-VFCs, which inherently introduces label noise. Additionally, real-world code contains a mixture of high-quality descriptive comments and noisy/irrelevant comments, which directly impacts the auxiliary comment generation learning task.
+
+### Graph Construction
+The pipeline begins by processing the raw source code directories using the open-source Joern parser to extract an initial, comprehensive Code Property Graph (CPG) for the entire file. This initial CPG represents a highly heterogeneous combination of Abstract Syntax Trees (AST) modeling syntactic hierarchy, Control Flow Graphs (CFG) for execution paths, and Program Dependence Graphs (PDG). The PDG component explicitly delineates Control Dependence Graphs (CDG) and Data Dependence Graphs (DDG, represented via specific data flow edges like `REACHING_DEF`, `PARAMETER_LINK`, and variable reference edges).
+
+To scale the analysis appropriately, the framework limits the scope to the method level. It identifies all method declaration nodes within the file-level CPG and performs Depth-First Search (DFS) traversals—both forward and backward—starting from each method node. This slicing process crops the full CPG down to a localized method-level CPG containing only the traversed statements, variables, and interconnecting logical edges relevant to that specific function. 
+
+Following the graph slicing, a symbolization step is applied to the method-level CPG to reduce nomenclature noise. User-defined function and variable names are mapped to generic sequential identifiers (e.g., `METHOD1()`, `VAR1`) to suppress personalized naming conventions while preserving the underlying structural code semantics. The resulting graph actively maintains structural heterogeneity instead of collapsing into a homogeneous structure. Nodes are strictly typed (e.g., `METHOD`, `IDENTIFIER`, `BLOCK`, `CONTROL_STRUCTURE`, `LITERAL`) and edges retain their specific interaction types (e.g., `AST`, `CFG`, `CDG`, `REACHING_DEF`, `CALL`). Ablation studies note that preserving distinct `CDG`, `CFG`, and `AST` edges is highly critical to maintaining structural baseline performance.
+
+### Node Features
+Node vectors are initialized using the Doc2Vec embedding method. The input to the Doc2Vec algorithm consists of the symbolized textual content, node types, and attribute features of each node within the method-level CPGs. While the exact scalar dimensionality is not explicitly stated in the paper (denoted theoretically as dimension $D$), each node is initialized into an $X \in \mathbb{R}^{1 \times D}$ feature vector. These initial feature vectors capture the local lexical representation of the code entities. During the network's final readout phase, these initial Doc2Vec node embeddings are explicitly concatenated with the deeply learned topological embeddings derived from the network to ensure early-stage syntactic features are not lost through over-smoothing.
+
+### Model Architecture
+The model processes the initialized heterogeneous graphs using an adapted Heterogeneous Graph Transformer (HGT) network configured with 3 layers ($L=3$) and 4 attention heads. The input to the HGT is formalized as source-edge-target triplets $\langle \tau(s), \phi(e), \tau(t) \rangle$. To handle the diverse graph views, edge types $\phi(e)$ dictate specific learnable parameter matrices for both attention calculation ($W_{ATT}$) and message passing ($W_{MSG}$). Concurrently, node types $\tau(s)$ utilize type-specific linear projection matrices to compute Query, Key, and Value vectors. Attention scores are further scaled by a triplet-specific matrix before applying a Softmax aggregation over local neighborhoods. 
+
+After 3 layers of heterogeneous message passing—incorporating non-linear activation and residual connections—the model employs a customized readout strategy. The updated node embeddings from the final layer are concatenated with the initial Doc2Vec embeddings. This concatenated matrix is passed through a shallow Multi-Layer Perceptron (MLP) and pooled using a row-wise MEAN pooling operation to yield a single, dense graph-level embedding.
+
+The final classification pipeline utilizes a novel dual-supervisor multi-task learning module. The primary classifier head is a 1-layer MLP that outputs binary vulnerability predictions (0 for benign, 1 for vulnerable). Simultaneously, the graph-level embedding acts as an encoder state for an auxiliary supervisor: a 1-layer LSTM sequence-to-sequence decoder. This decoder attempts to generate the original method-level natural language code comments. The network is optimized end-to-end on a fused Cross-Entropy loss function combining the binary classification loss and the textual comment generation loss, weighted by a hyperparameter $\lambda$ (empirically optimized to $\lambda=0.2$).
+
+### Core Innovation
+This work pioneers the direct application of a Heterogeneous Graph Transformer (HGT) to Code Property Graphs, explicitly maintaining and parametrically weighting complex node and edge types (AST, CFG, CDG, DDG) rather than degrading them into a homogeneous graph. Furthermore, it introduces a dual-supervisor multi-task learning architecture that simultaneously predicts vulnerabilities and generates code comments, coercing the latent graph embeddings to mathematically align with the natural language semantic intent authored by developers.
+
+### Limitations
+The effectiveness of the dual-supervisor mechanism is highly contingent on the availability and quality of code comments; noisy, redundant, or missing comments can actively degrade prediction performance if the model becomes over-reliant on the textual auxiliary task. Furthermore, the model experiences a noticeable performance drop when transitioning from synthetic data to real-world projects, primarily due to the inherent label noise derived from Vulnerability Fix Commit (VFC) tracking heuristics.

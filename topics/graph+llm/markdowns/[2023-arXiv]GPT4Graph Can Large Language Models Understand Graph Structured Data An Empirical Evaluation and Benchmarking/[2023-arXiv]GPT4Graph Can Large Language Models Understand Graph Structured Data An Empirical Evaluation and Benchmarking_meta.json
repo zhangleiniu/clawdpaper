@@ -1,0 +1,1329 @@
+{
+  "table_of_contents": [
+    {
+      "title": "GPT4Graph: Can Large Language Models Understand Graph Structured\nData? An Empirical Evaluation and Benchmarking",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          69.84375,
+          76.8818359375
+        ],
+        [
+          524.3985595703125,
+          76.8818359375
+        ],
+        [
+          524.3985595703125,
+          108.13018798828125
+        ],
+        [
+          69.84375,
+          108.13018798828125
+        ]
+      ]
+    },
+    {
+      "title": "Abstract",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          156.275390625,
+          214.49212646484375
+        ],
+        [
+          202.255859375,
+          214.49212646484375
+        ],
+        [
+          202.255859375,
+          226.44732666015625
+        ],
+        [
+          156.275390625,
+          226.44732666015625
+        ]
+      ]
+    },
+    {
+      "title": "1 Introduction",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          69.84375,
+          488.8369140625
+        ],
+        [
+          153.67967224121094,
+          488.8369140625
+        ],
+        [
+          153.67967224121094,
+          503.0563659667969
+        ],
+        [
+          69.84375,
+          503.0563659667969
+        ]
+      ]
+    },
+    {
+      "title": "2 Preliminary",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          70.134765625,
+          519.7401733398438
+        ],
+        [
+          150.34417724609375,
+          519.7401733398438
+        ],
+        [
+          150.34417724609375,
+          531.6953735351562
+        ],
+        [
+          70.134765625,
+          531.6953735351562
+        ]
+      ]
+    },
+    {
+      "title": "2.1 Graph Mining Tasks",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          70.134765625,
+          541.7840576171875
+        ],
+        [
+          192.0115509033203,
+          541.7840576171875
+        ],
+        [
+          192.0115509033203,
+          553.7958984375
+        ],
+        [
+          70.134765625,
+          553.7958984375
+        ]
+      ]
+    },
+    {
+      "title": "2.2 Graph Description Language",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          304.984375,
+          275.8701171875
+        ],
+        [
+          467.953125,
+          275.8701171875
+        ],
+        [
+          467.953125,
+          288.59515380859375
+        ],
+        [
+          304.984375,
+          288.59515380859375
+        ]
+      ]
+    },
+    {
+      "title": "3 Graph Understanding with LLM\nPipeline",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          303.23828125,
+          658.5711517333984
+        ],
+        [
+          493.1333312988281,
+          658.5711517333984
+        ],
+        [
+          493.1333312988281,
+          684.4743499755859
+        ],
+        [
+          303.23828125,
+          684.4743499755859
+        ]
+      ]
+    },
+    {
+      "title": "3.1 Manual Prompting",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          69.552734375,
+          359.58404541015625
+        ],
+        [
+          184.6151885986328,
+          359.58404541015625
+        ],
+        [
+          184.6151885986328,
+          370.4931640625
+        ],
+        [
+          69.552734375,
+          370.4931640625
+        ]
+      ]
+    },
+    {
+      "title": "3.2 Self-Prompting",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          69.84375,
+          715.7822265625
+        ],
+        [
+          166.7242431640625,
+          715.7822265625
+        ],
+        [
+          166.7242431640625,
+          727.4221649169922
+        ],
+        [
+          69.84375,
+          727.4221649169922
+        ]
+      ]
+    },
+    {
+      "title": "4 Graph Understanding Benchmark",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          305.56640625,
+          628.5381469726562
+        ],
+        [
+          500.10321044921875,
+          628.5381469726562
+        ],
+        [
+          500.10321044921875,
+          640.4933471679688
+        ],
+        [
+          305.56640625,
+          640.4933471679688
+        ]
+      ]
+    },
+    {
+      "title": "4.1 Structure Understanding Tasks",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          305.56640625,
+          650.0009765625
+        ],
+        [
+          476.7712707519531,
+          650.0009765625
+        ],
+        [
+          476.7712707519531,
+          661.2661437988281
+        ],
+        [
+          305.56640625,
+          661.2661437988281
+        ]
+      ]
+    },
+    {
+      "title": "4.2 Semantic Understanding Tasks",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          306.14202880859375,
+          525.0166015625
+        ],
+        [
+          475.51953125,
+          525.0166015625
+        ],
+        [
+          475.51953125,
+          537.9081726074219
+        ],
+        [
+          306.14202880859375,
+          537.9081726074219
+        ]
+      ]
+    },
+    {
+      "title": "5 Data Collection",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          70.134765625,
+          423.0556640625
+        ],
+        [
+          168.15740966796875,
+          423.0556640625
+        ],
+        [
+          168.15740966796875,
+          436.0263366699219
+        ],
+        [
+          70.134765625,
+          436.0263366699219
+        ]
+      ]
+    },
+    {
+      "title": "5.1 Structure Understanding Task",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          69.26171875,
+          446.0791015625
+        ],
+        [
+          237.2515869140625,
+          446.0791015625
+        ],
+        [
+          237.2515869140625,
+          457.4821472167969
+        ],
+        [
+          69.26171875,
+          457.4821472167969
+        ]
+      ]
+    },
+    {
+      "title": "5.2 Semantic Understanding Task",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          306.14202880859375,
+          110.18359375
+        ],
+        [
+          471.4453125,
+          110.18359375
+        ],
+        [
+          471.4453125,
+          121.296142578125
+        ],
+        [
+          306.14202880859375,
+          121.296142578125
+        ]
+      ]
+    },
+    {
+      "title": "6 Experiments",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          305.275390625,
+          450.30914306640625
+        ],
+        [
+          389.158935546875,
+          450.30914306640625
+        ],
+        [
+          389.158935546875,
+          462.26434326171875
+        ],
+        [
+          305.275390625,
+          462.26434326171875
+        ]
+      ]
+    },
+    {
+      "title": "6.1 Experimental Setup",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          304.984375,
+          472.3916015625
+        ],
+        [
+          423.7203063964844,
+          472.3916015625
+        ],
+        [
+          423.7203063964844,
+          483.5711364746094
+        ],
+        [
+          304.984375,
+          483.5711364746094
+        ]
+      ]
+    },
+    {
+      "title": "Downstream Task.",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          305.56640625,
+          488.8369140625
+        ],
+        [
+          392.87109375,
+          488.8369140625
+        ],
+        [
+          392.87109375,
+          501.5571594238281
+        ],
+        [
+          305.56640625,
+          501.5571594238281
+        ]
+      ]
+    },
+    {
+      "title": "6.2 Results for Structure Understanding Task",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          304.984375,
+          609.0250396728516
+        ],
+        [
+          524.6773071289062,
+          609.0250396728516
+        ],
+        [
+          524.6773071289062,
+          619.9341430664062
+        ],
+        [
+          304.984375,
+          619.9341430664062
+        ]
+      ]
+    },
+    {
+      "title": "Examples Have Impacts on Graph Understand-\ning. Similar to previous research that suggests\nthe utility of examples in large language models\n(LLMs), we discovered that examples also have\nsome extend of positive effects in graph under-\nstanding scenarios. However, omitting specific\nexamples and relying on zero-shot learning ap-\nproaches sometimes yielded more powerful results.\nThis phenomenon can be attributed to the rich in-\nherent information present within the graph itself,\nwhich allows the model to grasp the complexities\nof the structure without the need for explicit exam-\nples. Examples, in some cases, can introduce noise,\nbiases, or incomplete information, hindering the\nmodel's overall understanding.",
+      "heading_level": null,
+      "page_id": 5,
+      "polygon": [
+        [
+          69.84375,
+          555.3090515136719
+        ],
+        [
+          291.0939636230469,
+          555.3090515136719
+        ],
+        [
+          291.0939636230469,
+          756.0057601928711
+        ],
+        [
+          69.84375,
+          756.0057601928711
+        ]
+      ]
+    },
+    {
+      "title": "The Position of External Knowledge Matters.",
+      "heading_level": null,
+      "page_id": 5,
+      "polygon": [
+        [
+          69.84375,
+          761.8291015625
+        ],
+        [
+          291.0487365722656,
+          761.8291015625
+        ],
+        [
+          291.0487365722656,
+          773.7208786010742
+        ],
+        [
+          69.84375,
+          773.7208786010742
+        ]
+      ]
+    },
+    {
+      "title": "6.3 Results for Semantic Understanding Task",
+      "heading_level": null,
+      "page_id": 5,
+      "polygon": [
+        [
+          304.984375,
+          663.9890594482422
+        ],
+        [
+          523.9639892578125,
+          663.9890594482422
+        ],
+        [
+          523.9639892578125,
+          675.4912109375
+        ],
+        [
+          304.984375,
+          675.4912109375
+        ]
+      ]
+    },
+    {
+      "title": "7 Discussion",
+      "heading_level": null,
+      "page_id": 6,
+      "polygon": [
+        [
+          306.14202880859375,
+          672.1501617431641
+        ],
+        [
+          378.3203125,
+          672.1501617431641
+        ],
+        [
+          378.3203125,
+          684.1053619384766
+        ],
+        [
+          306.14202880859375,
+          684.1053619384766
+        ]
+      ]
+    },
+    {
+      "title": "8 Related Works",
+      "heading_level": null,
+      "page_id": 7,
+      "polygon": [
+        [
+          70.42578125,
+          492.1259765625
+        ],
+        [
+          164.71484375,
+          492.1259765625
+        ],
+        [
+          164.71484375,
+          505.9363708496094
+        ],
+        [
+          70.42578125,
+          505.9363708496094
+        ]
+      ]
+    },
+    {
+      "title": "8.1 Language Model for Structural Data\nUnderstanding",
+      "heading_level": null,
+      "page_id": 7,
+      "polygon": [
+        [
+          69.84375,
+          514.3271484375
+        ],
+        [
+          266.6407165527344,
+          514.3271484375
+        ],
+        [
+          266.6407165527344,
+          539.4061889648438
+        ],
+        [
+          69.84375,
+          539.4061889648438
+        ]
+      ]
+    },
+    {
+      "title": "8.2 Graph Machine Learning",
+      "heading_level": null,
+      "page_id": 7,
+      "polygon": [
+        [
+          304.693359375,
+          264.3583984375
+        ],
+        [
+          450.5348815917969,
+          264.3583984375
+        ],
+        [
+          450.5348815917969,
+          275.703125
+        ],
+        [
+          304.693359375,
+          275.703125
+        ]
+      ]
+    },
+    {
+      "title": "9 Conclusion",
+      "heading_level": null,
+      "page_id": 7,
+      "polygon": [
+        [
+          304.111328125,
+          645.5011596679688
+        ],
+        [
+          381.208740234375,
+          645.5011596679688
+        ],
+        [
+          381.208740234375,
+          657.4563598632812
+        ],
+        [
+          304.111328125,
+          657.4563598632812
+        ]
+      ]
+    },
+    {
+      "title": "References",
+      "heading_level": null,
+      "page_id": 8,
+      "polygon": [
+        [
+          69.84375,
+          136.0849609375
+        ],
+        [
+          126.40985870361328,
+          136.0849609375
+        ],
+        [
+          126.40985870361328,
+          148.61834716796875
+        ],
+        [
+          69.84375,
+          148.61834716796875
+        ]
+      ]
+    },
+    {
+      "title": "A Detailed Description of Datasets",
+      "heading_level": null,
+      "page_id": 9,
+      "polygon": [
+        [
+          306.1419982910156,
+          280.7171630859375
+        ],
+        [
+          490.41943359375,
+          280.7171630859375
+        ],
+        [
+          490.41943359375,
+          292.67236328125
+        ],
+        [
+          306.1419982910156,
+          292.67236328125
+        ]
+      ]
+    },
+    {
+      "title": "A.1 OGBN-ARXIV",
+      "heading_level": null,
+      "page_id": 9,
+      "polygon": [
+        [
+          306.1419982910156,
+          304.94805908203125
+        ],
+        [
+          405.67578125,
+          304.94805908203125
+        ],
+        [
+          405.67578125,
+          315.85711669921875
+        ],
+        [
+          306.1419982910156,
+          315.85711669921875
+        ]
+      ]
+    },
+    {
+      "title": "A.2 OGBG-MOLX",
+      "heading_level": null,
+      "page_id": 9,
+      "polygon": [
+        [
+          304.40234375,
+          538.1728515625
+        ],
+        [
+          403.4184875488281,
+          538.1728515625
+        ],
+        [
+          403.4184875488281,
+          550.940185546875
+        ],
+        [
+          304.40234375,
+          550.940185546875
+        ]
+      ]
+    },
+    {
+      "title": "A.3 Wiki",
+      "heading_level": null,
+      "page_id": 10,
+      "polygon": [
+        [
+          68.388671875,
+          72.359375
+        ],
+        [
+          121.353515625,
+          72.359375
+        ],
+        [
+          121.353515625,
+          84.47113037109375
+        ],
+        [
+          68.388671875,
+          84.47113037109375
+        ]
+      ]
+    },
+    {
+      "title": "A.4 MetaQA",
+      "heading_level": null,
+      "page_id": 10,
+      "polygon": [
+        [
+          68.970703125,
+          287.63104248046875
+        ],
+        [
+          138.42605590820312,
+          287.63104248046875
+        ],
+        [
+          138.42605590820312,
+          298.54010009765625
+        ],
+        [
+          68.970703125,
+          298.54010009765625
+        ]
+      ]
+    },
+    {
+      "title": "B Input Design for Different Tasks",
+      "heading_level": null,
+      "page_id": 10,
+      "polygon": [
+        [
+          69.84375,
+          501.9931640625
+        ],
+        [
+          256.09375,
+          501.9931640625
+        ],
+        [
+          256.09375,
+          514.2323608398438
+        ],
+        [
+          69.84375,
+          514.2323608398438
+        ]
+      ]
+    },
+    {
+      "title": "C Cypher Introduction",
+      "heading_level": null,
+      "page_id": 10,
+      "polygon": [
+        [
+          69.26171875,
+          586.7211608886719
+        ],
+        [
+          197.84217834472656,
+          586.7211608886719
+        ],
+        [
+          197.84217834472656,
+          598.6763610839844
+        ],
+        [
+          69.26171875,
+          598.6763610839844
+        ]
+      ]
+    },
+    {
+      "title": "D Data and Code Release",
+      "heading_level": null,
+      "page_id": 10,
+      "polygon": [
+        [
+          305.56640625,
+          416.1511535644531
+        ],
+        [
+          444.6071472167969,
+          416.1511535644531
+        ],
+        [
+          444.6071472167969,
+          428.1063537597656
+        ],
+        [
+          305.56640625,
+          428.1063537597656
+        ]
+      ]
+    }
+  ],
+  "page_stats": [
+    {
+      "page_id": 0,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          242
+        ],
+        [
+          "Line",
+          95
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "Footnote",
+          2
+        ],
+        [
+          "PageHeader",
+          1
+        ],
+        [
+          "Reference",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 1,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          224
+        ],
+        [
+          "Line",
+          102
+        ],
+        [
+          "Text",
+          4
+        ],
+        [
+          "SectionHeader",
+          4
+        ],
+        [
+          "ListItem",
+          3
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ],
+        [
+          "Reference",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 2,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          272
+        ],
+        [
+          "Line",
+          114
+        ],
+        [
+          "Text",
+          9
+        ],
+        [
+          "SectionHeader",
+          4
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 3,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          261
+        ],
+        [
+          "Line",
+          118
+        ],
+        [
+          "Text",
+          8
+        ],
+        [
+          "Figure",
+          2
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "FigureGroup",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 4,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          196
+        ],
+        [
+          "Line",
+          96
+        ],
+        [
+          "Text",
+          9
+        ],
+        [
+          "SectionHeader",
+          7
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 5,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "TableCell",
+          340
+        ],
+        [
+          "Span",
+          209
+        ],
+        [
+          "Line",
+          92
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ],
+        [
+          "Reference",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 6,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          191
+        ],
+        [
+          "TableCell",
+          95
+        ],
+        [
+          "Line",
+          84
+        ],
+        [
+          "Text",
+          4
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "Table",
+          2
+        ],
+        [
+          "TableGroup",
+          2
+        ],
+        [
+          "Reference",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 7,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          198
+        ],
+        [
+          "Line",
+          85
+        ],
+        [
+          "TableCell",
+          29
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "SectionHeader",
+          4
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ],
+        [
+          "Reference",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 8,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          253
+        ],
+        [
+          "Line",
+          105
+        ],
+        [
+          "ListItem",
+          24
+        ],
+        [
+          "Reference",
+          24
+        ],
+        [
+          "ListGroup",
+          2
+        ],
+        [
+          "Text",
+          1
+        ],
+        [
+          "SectionHeader",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 9,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          215
+        ],
+        [
+          "Line",
+          101
+        ],
+        [
+          "ListItem",
+          15
+        ],
+        [
+          "Reference",
+          14
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "Text",
+          2
+        ],
+        [
+          "ListGroup",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 10,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          168
+        ],
+        [
+          "Line",
+          77
+        ],
+        [
+          "TableCell",
+          22
+        ],
+        [
+          "SectionHeader",
+          5
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ],
+        [
+          "Reference",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    }
+  ],
+  "debug_data_path": "debug_data/[2023-arXiv]GPT4Graph Can Large Language Models Understand Graph Structured Data An Empirical Evaluation and Benchmarking"
+}

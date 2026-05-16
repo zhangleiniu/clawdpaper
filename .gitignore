@@ -7,8 +7,8 @@ venv/
 
 # Per-topic pipeline data (too large for git)
 topics/*/pdfs/
-topics/*/markdowns/
-topics/*/cards/
+# topics/*/markdowns/
+# topics/*/cards/
 topics/*/all_cards.md
 
 # Python

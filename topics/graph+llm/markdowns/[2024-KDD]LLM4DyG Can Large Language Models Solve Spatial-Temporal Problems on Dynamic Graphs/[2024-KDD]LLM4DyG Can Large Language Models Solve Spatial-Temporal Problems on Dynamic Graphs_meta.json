@@ -1,0 +1,1480 @@
+{
+  "table_of_contents": [
+    {
+      "title": "LLM4DyG: Can Large Language Models Solve Spatial-Temporal\nProblems on Dynamic Graphs?",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          57.375,
+          82.7694091796875
+        ],
+        [
+          554.1823120117188,
+          82.7694091796875
+        ],
+        [
+          554.1823120117188,
+          119.90936279296875
+        ],
+        [
+          57.375,
+          119.90936279296875
+        ]
+      ]
+    },
+    {
+      "title": "ABSTRACT",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          51.697265625,
+          245.30078125
+        ],
+        [
+          111.94300079345703,
+          245.30078125
+        ],
+        [
+          111.94300079345703,
+          256.20977783203125
+        ],
+        [
+          51.697265625,
+          256.20977783203125
+        ]
+      ]
+    },
+    {
+      "title": "CCS CONCEPTS",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          53.7890625,
+          552.62109375
+        ],
+        [
+          134.8191375732422,
+          552.62109375
+        ],
+        [
+          134.8191375732422,
+          566.931640625
+        ],
+        [
+          53.7890625,
+          566.931640625
+        ]
+      ]
+    },
+    {
+      "title": "KEYWORDS",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          317.9549865722656,
+          243.6328125
+        ],
+        [
+          379.8199157714844,
+          243.6328125
+        ],
+        [
+          379.8199157714844,
+          256.20965576171875
+        ],
+        [
+          317.9549865722656,
+          256.20965576171875
+        ]
+      ]
+    },
+    {
+      "title": "ACM Reference Format:",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          316.458984375,
+          287.1252136230469
+        ],
+        [
+          405.509765625,
+          287.1252136230469
+        ],
+        [
+          405.509765625,
+          295.09521484375
+        ],
+        [
+          316.458984375,
+          295.09521484375
+        ]
+      ]
+    },
+    {
+      "title": "1 INTRODUCTION",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          316.7578125,
+          367.3828125
+        ],
+        [
+          420.68505859375,
+          367.3828125
+        ],
+        [
+          420.68505859375,
+          378.5076599121094
+        ],
+        [
+          316.7578125,
+          378.5076599121094
+        ]
+      ]
+    },
+    {
+      "title": "2 RELATED WORK",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          316.16015625,
+          450.52734375
+        ],
+        [
+          421.7431945800781,
+          450.52734375
+        ],
+        [
+          421.7431945800781,
+          461.4466552734375
+        ],
+        [
+          316.16015625,
+          461.4466552734375
+        ]
+      ]
+    },
+    {
+      "title": "2.1 LLMs for tasks with graph data",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          316.16015625,
+          465.99609375
+        ],
+        [
+          496.65234375,
+          465.99609375
+        ],
+        [
+          496.65234375,
+          477.1376647949219
+        ],
+        [
+          316.16015625,
+          477.1376647949219
+        ]
+      ]
+    },
+    {
+      "title": "When link\nQuestion: Given an undirected \ndynamic graph with the edges [(1, 2, \n0), (0, 1, 1), (3, 4, 4)]. When are \nnode 0 and node 1 linked?\nAnswer: 1\n1\n2\n0\n3\n4\n0\n1\n4\nWhen connect\nQuestion: Given an undirected dynamic \ngraph with the edges [(1, 2, 0), (0, \n1, 1), (2, 3, 2), (3, 4, 4)]. When are \nnode 0 and node 3 first connected?\nAnswer: 2\n1\n2\n0\n3\n4\n0\n1\n4\n2\nWhen triadic closure\nQuestion: Given an undirected dynamic \ngraph with the edges [(1, 2, 0), (0, \n1, 1), (2, 0, 2), (3, 4, 4)]. When are \nnode 0, 1 and 2 first close the triad?\nAnswer: 2\n1\n2\n0\n3\n4\n0\n1\n4\n2\nTemporal\nCheck temporal path\nQuestion: Given an undirected dynamic \ngraph with the edges [(1, 2, 1), (0, \n1, 1), (3, 4, 4)]. Did nodes 0, 1, 2 \nform a chronological path?\nAnswer: Yes\n1\n2\n0\n3\n4\n1\n1\n4\nFind temporal path\nQuestion: Given an undirected dynamic \ngraph with the edges [(1, 2, 0), (2, 0, \n1), (2, 3, 2)]. Find a chronological \npath starting from node 1. \nAnswer: [1, 2, 3]\n1\n2\n0\n3\n4\n0 2\nSort edge by time\n1\n2\n0\n3\n4\n0\n1\n4\n2\n1\nQuestion: Given an undirected dynamic \ngraph with the edges [(2, 0, 2), (3, \n4, 4), (1, 2, 0), (0, 1, 1)]. Sort the \nedges by time from earliest to latest.\nAnswer: [(1, 2, 0), (0, 1, 1), (2, 0, \n2), (3, 4, 4)]. \nSpatial-Temporal\nWhat neighbors at time\nQuestion: Given an undirected dynamic \ngraph with the edges [(1, 2, 1), (0, \n1, 1), (3, 4, 4)]. What nodes are \nlinked with node 1 at time 1?\nAnswer: [0, 2]\n1\n2\n0\n3\n4\n1\n1\n4\nWhat neighbors in periods\nQuestion: Given an undirected dynamic \ngraph with the edges [(1, 2, 0), (2, \n0, 1), (2, 3, 2)]. What nodes are \nlinked with node 2 at or after time 1? \nAnswer: [0, 3]\n1\n2\n0\n3\n4\n0\n2\nCheck triadic closure\nQuestion: Given an undirected dynamic \ngraph with the edges [(1, 2, 0), (0, \n1, 1), (2, 0, 2), (3, 4, 4)]. Did node \n0, 1 and 2 form a closed triad?\nAnswer: Yes\n1\nSpatial\n1\n2\n0\n3\n4\n0\n1\n4\n2\nu Node u Target Node u v\nt\nTemporal Link u v\nt\nTarget Time\nm",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          54.984375,
+          80.4375
+        ],
+        [
+          552.30615234375,
+          80.4375
+        ],
+        [
+          552.30615234375,
+          449.86865234375
+        ],
+        [
+          54.984375,
+          449.86865234375
+        ]
+      ]
+    },
+    {
+      "title": "2.2 LLMs for other related tasks",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          53.19140625,
+          663.4886474609375
+        ],
+        [
+          218.14453125,
+          663.4886474609375
+        ],
+        [
+          218.14453125,
+          674.3976440429688
+        ],
+        [
+          53.19140625,
+          674.3976440429688
+        ]
+      ]
+    },
+    {
+      "title": "2.3 Dynamic Graph Learning",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          53.19140625,
+          205.15863037109375
+        ],
+        [
+          204.99609375,
+          205.15863037109375
+        ],
+        [
+          204.99609375,
+          216.067626953125
+        ],
+        [
+          53.19140625,
+          216.067626953125
+        ]
+      ]
+    },
+    {
+      "title": "3 THE LLM4DYG BENCHMARK",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          53.7890625,
+          493.83984375
+        ],
+        [
+          220.65113830566406,
+          493.83984375
+        ],
+        [
+          220.65113830566406,
+          505.50665283203125
+        ],
+        [
+          53.7890625,
+          505.50665283203125
+        ]
+      ]
+    },
+    {
+      "title": "3.1 Dynamic Graph Data Generators",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          53.19140625,
+          630.6116333007812
+        ],
+        [
+          240.59280395507812,
+          630.6116333007812
+        ],
+        [
+          240.59280395507812,
+          641.56640625
+        ],
+        [
+          53.19140625,
+          641.56640625
+        ]
+      ]
+    },
+    {
+      "title": "3.2 Dynamic Graph Tasks",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          317.9549865722656,
+          326.98565673828125
+        ],
+        [
+          452.36474609375,
+          326.98565673828125
+        ],
+        [
+          452.36474609375,
+          337.8946533203125
+        ],
+        [
+          317.9549865722656,
+          337.8946533203125
+        ]
+      ]
+    },
+    {
+      "title": "4 EXPERIMENTS",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          51.99609375,
+          595.4926300048828
+        ],
+        [
+          147.4844970703125,
+          595.4926300048828
+        ],
+        [
+          147.4844970703125,
+          606.4016265869141
+        ],
+        [
+          51.99609375,
+          606.4016265869141
+        ]
+      ]
+    },
+    {
+      "title": "4.1 Setups",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          52.892578125,
+          663.4886322021484
+        ],
+        [
+          110.84115600585938,
+          663.4886322021484
+        ],
+        [
+          110.84115600585938,
+          674.3976287841797
+        ],
+        [
+          52.892578125,
+          674.3976287841797
+        ]
+      ]
+    },
+    {
+      "title": "4.2 Results with data of different statistics",
+      "heading_level": null,
+      "page_id": 5,
+      "polygon": [
+        [
+          53.7890625,
+          159.328125
+        ],
+        [
+          269.1743469238281,
+          159.328125
+        ],
+        [
+          269.1743469238281,
+          170.28765869140625
+        ],
+        [
+          53.7890625,
+          170.28765869140625
+        ]
+      ]
+    },
+    {
+      "title": "Observation 1. LLMs have preliminary spatial-temporal\nunderstanding abilities on dynamic graphs.",
+      "heading_level": null,
+      "page_id": 5,
+      "polygon": [
+        [
+          53.7890625,
+          207.28125
+        ],
+        [
+          294.04046630859375,
+          207.28125
+        ],
+        [
+          294.04046630859375,
+          227.34771728515625
+        ],
+        [
+          53.7890625,
+          227.34771728515625
+        ]
+      ]
+    },
+    {
+      "title": "Observation 2. Most dynamic graph tasks exhibit increas-\ning difficulty for LLMs as the graph size grows.",
+      "heading_level": null,
+      "page_id": 5,
+      "polygon": [
+        [
+          51.99609375,
+          316.72265625
+        ],
+        [
+          295.640869140625,
+          316.72265625
+        ],
+        [
+          295.640869140625,
+          336.9366760253906
+        ],
+        [
+          51.99609375,
+          336.9366760253906
+        ]
+      ]
+    },
+    {
+      "title": "Observation 3. For LLMs, the difficulties of dynamic graph\ntasks are not sensitive to the time span but sensitive to the\ngraph density.",
+      "heading_level": null,
+      "page_id": 5,
+      "polygon": [
+        [
+          53.19140625,
+          525.2306823730469
+        ],
+        [
+          294.1488342285156,
+          525.2306823730469
+        ],
+        [
+          294.1488342285156,
+          556.875
+        ],
+        [
+          53.19140625,
+          556.875
+        ]
+      ]
+    },
+    {
+      "title": "Observation 4. Temporal information adds additional dif-\nficulties to LLMs in comparisons with static graphs.",
+      "heading_level": null,
+      "page_id": 5,
+      "polygon": [
+        [
+          316.16015625,
+          611.40234375
+        ],
+        [
+          559.7953491210938,
+          611.40234375
+        ],
+        [
+          559.7953491210938,
+          632.8266906738281
+        ],
+        [
+          316.16015625,
+          632.8266906738281
+        ]
+      ]
+    },
+    {
+      "title": "4.3 Results with different prompting methods",
+      "heading_level": null,
+      "page_id": 6,
+      "polygon": [
+        [
+          53.7890625,
+          474.76165771484375
+        ],
+        [
+          288.0703125,
+          474.76165771484375
+        ],
+        [
+          288.0703125,
+          485.670654296875
+        ],
+        [
+          53.7890625,
+          485.670654296875
+        ]
+      ]
+    },
+    {
+      "title": "4.4 Results with different LLMs",
+      "heading_level": null,
+      "page_id": 7,
+      "polygon": [
+        [
+          52.59375,
+          345.6806640625
+        ],
+        [
+          216.3515625,
+          345.6806640625
+        ],
+        [
+          216.3515625,
+          356.58966064453125
+        ],
+        [
+          52.59375,
+          356.58966064453125
+        ]
+      ]
+    },
+    {
+      "title": "Observation 6. LLMs' abilities on dynamic graph tasks are\nrelated to the model scale.",
+      "heading_level": null,
+      "page_id": 7,
+      "polygon": [
+        [
+          53.19140625,
+          393.29296875
+        ],
+        [
+          294.1291809082031,
+          393.29296875
+        ],
+        [
+          294.1291809082031,
+          413.648681640625
+        ],
+        [
+          53.19140625,
+          413.648681640625
+        ]
+      ]
+    },
+    {
+      "title": "Observation 7. Training on codes may help LLMs tackle\non dynamic graph tasks.",
+      "heading_level": null,
+      "page_id": 7,
+      "polygon": [
+        [
+          53.19140625,
+          601.8072052001953
+        ],
+        [
+          294.0356750488281,
+          601.8072052001953
+        ],
+        [
+          294.0356750488281,
+          622.23046875
+        ],
+        [
+          53.19140625,
+          622.23046875
+        ]
+      ]
+    },
+    {
+      "title": "4.5 Results with different data generators",
+      "heading_level": null,
+      "page_id": 7,
+      "polygon": [
+        [
+          317.953125,
+          142.94061279296875
+        ],
+        [
+          529.622314453125,
+          142.94061279296875
+        ],
+        [
+          529.622314453125,
+          153.849609375
+        ],
+        [
+          317.953125,
+          153.849609375
+        ]
+      ]
+    },
+    {
+      "title": "Observation 8. General prompting methods have consis-\ntent performance with different dynamic graph generators\nin the same task.",
+      "heading_level": null,
+      "page_id": 7,
+      "polygon": [
+        [
+          316.7578125,
+          233.19140625
+        ],
+        [
+          559.802734375,
+          233.19140625
+        ],
+        [
+          559.802734375,
+          265.70367431640625
+        ],
+        [
+          316.7578125,
+          265.70367431640625
+        ]
+      ]
+    },
+    {
+      "title": "4.6 Exploring advanced dynamic graph prompts",
+      "heading_level": null,
+      "page_id": 7,
+      "polygon": [
+        [
+          317.953125,
+          345.6806640625
+        ],
+        [
+          558.2970581054688,
+          345.6806640625
+        ],
+        [
+          558.2970581054688,
+          356.58966064453125
+        ],
+        [
+          317.953125,
+          356.58966064453125
+        ]
+      ]
+    },
+    {
+      "title": "Observation 9. The prompting of instructing LLMs to sep-\narately tackle spatial and temporal information significantly\nimproves the performance.",
+      "heading_level": null,
+      "page_id": 7,
+      "polygon": [
+        [
+          317.35546875,
+          557.26171875
+        ],
+        [
+          559.794921875,
+          557.26171875
+        ],
+        [
+          559.794921875,
+          588.99169921875
+        ],
+        [
+          317.35546875,
+          588.99169921875
+        ]
+      ]
+    },
+    {
+      "title": "5 CONCLUSION",
+      "heading_level": null,
+      "page_id": 8,
+      "polygon": [
+        [
+          53.79800033569336,
+          236.45062255859375
+        ],
+        [
+          141.5718231201172,
+          236.45062255859375
+        ],
+        [
+          141.5718231201172,
+          247.359619140625
+        ],
+        [
+          53.79800033569336,
+          247.359619140625
+        ]
+      ]
+    },
+    {
+      "title": "ACKNOWLEDGMENTS",
+      "heading_level": null,
+      "page_id": 8,
+      "polygon": [
+        [
+          53.490234375,
+          428.5506591796875
+        ],
+        [
+          171.35337829589844,
+          428.5506591796875
+        ],
+        [
+          171.35337829589844,
+          439.4596862792969
+        ],
+        [
+          53.490234375,
+          439.4596862792969
+        ]
+      ]
+    },
+    {
+      "title": "REFERENCES",
+      "heading_level": null,
+      "page_id": 8,
+      "polygon": [
+        [
+          53.79800033569336,
+          521.2716064453125
+        ],
+        [
+          123.21196746826172,
+          521.2716064453125
+        ],
+        [
+          123.21196746826172,
+          532.1806335449219
+        ],
+        [
+          53.79800033569336,
+          532.1806335449219
+        ]
+      ]
+    },
+    {
+      "title": "A ADDITIONAL EXPERIMENTS",
+      "heading_level": null,
+      "page_id": 10,
+      "polygon": [
+        [
+          51.3984375,
+          558.80859375
+        ],
+        [
+          222.69113159179688,
+          558.80859375
+        ],
+        [
+          222.69113159179688,
+          570.7256317138672
+        ],
+        [
+          51.3984375,
+          570.7256317138672
+        ]
+      ]
+    },
+    {
+      "title": "B IMPLEMENTATION DETAILS",
+      "heading_level": null,
+      "page_id": 11,
+      "polygon": [
+        [
+          316.7578125,
+          226.6171875
+        ],
+        [
+          483.3136291503906,
+          226.6171875
+        ],
+        [
+          483.3136291503906,
+          238.03363037109375
+        ],
+        [
+          316.7578125,
+          238.03363037109375
+        ]
+      ]
+    },
+    {
+      "title": "C ADDITIONAL RELATED WORKS",
+      "heading_level": null,
+      "page_id": 11,
+      "polygon": [
+        [
+          316.7578125,
+          316.3359375
+        ],
+        [
+          502.0770568847656,
+          316.3359375
+        ],
+        [
+          502.0770568847656,
+          327.6976623535156
+        ],
+        [
+          316.7578125,
+          327.6976623535156
+        ]
+      ]
+    }
+  ],
+  "page_stats": [
+    {
+      "page_id": 0,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          258
+        ],
+        [
+          "Line",
+          106
+        ],
+        [
+          "Text",
+          16
+        ],
+        [
+          "SectionHeader",
+          6
+        ],
+        [
+          "Picture",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 1,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          326
+        ],
+        [
+          "Line",
+          110
+        ],
+        [
+          "ListItem",
+          11
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "ListGroup",
+          4
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 2,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          440
+        ],
+        [
+          "Line",
+          186
+        ],
+        [
+          "Text",
+          12
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "Reference",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 3,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          476
+        ],
+        [
+          "Line",
+          111
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "SectionHeader",
+          4
+        ],
+        [
+          "ListItem",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ],
+        [
+          "Reference",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 4,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          328
+        ],
+        [
+          "Line",
+          112
+        ],
+        [
+          "TableCell",
+          16
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "ListItem",
+          6
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          2
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ],
+        [
+          "Reference",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 5,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          587
+        ],
+        [
+          "Line",
+          133
+        ],
+        [
+          "Text",
+          10
+        ],
+        [
+          "SectionHeader",
+          5
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Figure",
+          2
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "FigureGroup",
+          2
+        ],
+        [
+          "Reference",
+          2
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 6,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          579
+        ],
+        [
+          "TableCell",
+          224
+        ],
+        [
+          "Line",
+          144
+        ],
+        [
+          "Caption",
+          3
+        ],
+        [
+          "Text",
+          3
+        ],
+        [
+          "Reference",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Table",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 7,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          311
+        ],
+        [
+          "Line",
+          115
+        ],
+        [
+          "TableCell",
+          66
+        ],
+        [
+          "Text",
+          10
+        ],
+        [
+          "SectionHeader",
+          7
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "Table",
+          2
+        ],
+        [
+          "Reference",
+          2
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 8,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          572
+        ],
+        [
+          "Line",
+          133
+        ],
+        [
+          "TableCell",
+          70
+        ],
+        [
+          "ListItem",
+          24
+        ],
+        [
+          "Reference",
+          24
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Text",
+          2
+        ],
+        [
+          "ListGroup",
+          2
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 9,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          579
+        ],
+        [
+          "Line",
+          158
+        ],
+        [
+          "ListItem",
+          53
+        ],
+        [
+          "Reference",
+          49
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          2
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 10,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          406
+        ],
+        [
+          "Line",
+          134
+        ],
+        [
+          "TableCell",
+          88
+        ],
+        [
+          "ListItem",
+          23
+        ],
+        [
+          "Reference",
+          21
+        ],
+        [
+          "Text",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "Table",
+          2
+        ],
+        [
+          "ListGroup",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 11,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          307
+        ],
+        [
+          "Line",
+          98
+        ],
+        [
+          "TableCell",
+          60
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "Reference",
+          5
+        ],
+        [
+          "Caption",
+          4
+        ],
+        [
+          "Table",
+          4
+        ],
+        [
+          "TableGroup",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    }
+  ],
+  "debug_data_path": "debug_data/[2024-KDD]LLM4DyG Can Large Language Models Solve Spatial-Temporal Problems on Dynamic Graphs"
+}

@@ -1,0 +1,464 @@
+{
+  "table_of_contents": [
+    {
+      "title": "ChatGraph: Chat with Your Graphs",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          131.484375,
+          53.09869384765625
+        ],
+        [
+          480.515625,
+          53.09869384765625
+        ],
+        [
+          480.515625,
+          77.00897216796875
+        ],
+        [
+          131.484375,
+          77.00897216796875
+        ]
+      ]
+    },
+    {
+      "title": "I. INTRODUCTION",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          133.576171875,
+          381.3046875
+        ],
+        [
+          213.37184143066406,
+          381.3046875
+        ],
+        [
+          213.37184143066406,
+          391.4122314453125
+        ],
+        [
+          133.576171875,
+          391.4122314453125
+        ]
+      ]
+    },
+    {
+      "title": "II. CHATGRAPH OVERVIEW",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          375.328125,
+          667.08984375
+        ],
+        [
+          497.2124938964844,
+          667.08984375
+        ],
+        [
+          497.2124938964844,
+          679.6358489990234
+        ],
+        [
+          375.328125,
+          679.6358489990234
+        ]
+      ]
+    },
+    {
+      "title": "A. System Overview",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          47.8125,
+          50.66015625
+        ],
+        [
+          131.70339965820312,
+          50.66015625
+        ],
+        [
+          131.70339965820312,
+          61.14056396484375
+        ],
+        [
+          47.8125,
+          61.14056396484375
+        ]
+      ]
+    },
+    {
+      "title": "B. Graph Sequentializer",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          48.41015625,
+          269.15625
+        ],
+        [
+          148.87890625,
+          269.15625
+        ],
+        [
+          148.87890625,
+          279.60772705078125
+        ],
+        [
+          48.41015625,
+          279.60772705078125
+        ]
+      ]
+    },
+    {
+      "title": "C. API Chain-oriented Finetuning",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          48.111328125,
+          500.02734375
+        ],
+        [
+          189.70570373535156,
+          500.02734375
+        ],
+        [
+          189.70570373535156,
+          510.029541015625
+        ],
+        [
+          48.111328125,
+          510.029541015625
+        ]
+      ]
+    },
+    {
+      "title": "D. Approximate Nearest Neighbor Search",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          310.18359375,
+          391.74609375
+        ],
+        [
+          483.5338439941406,
+          391.74609375
+        ],
+        [
+          483.5338439941406,
+          402.00982666015625
+        ],
+        [
+          310.18359375,
+          402.00982666015625
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          51.099609375,
+          43.69921875
+        ],
+        [
+          117.439453125,
+          43.69921875
+        ],
+        [
+          117.439453125,
+          55.30078125
+        ],
+        [
+          51.099609375,
+          55.30078125
+        ]
+      ]
+    },
+    {
+      "title": "III. IMPLEMENTATION",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          125.806640625,
+          382.8515625
+        ],
+        [
+          223.224609375,
+          382.8515625
+        ],
+        [
+          223.224609375,
+          393.9600524902344
+        ],
+        [
+          125.806640625,
+          393.9600524902344
+        ]
+      ]
+    },
+    {
+      "title": "IV. DEMONSTRATION SCENARIOS",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          100.40625,
+          599.02734375
+        ],
+        [
+          247.1545867919922,
+          599.02734375
+        ],
+        [
+          247.1545867919922,
+          609.803955078125
+        ],
+        [
+          100.40625,
+          609.803955078125
+        ]
+      ]
+    },
+    {
+      "title": "V. CONCLUSION",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          137.4609375,
+          586.2353668212891
+        ],
+        [
+          210.24749755859375,
+          586.2353668212891
+        ],
+        [
+          210.24749755859375,
+          596.1979675292969
+        ],
+        [
+          137.4609375,
+          596.1979675292969
+        ]
+      ]
+    }
+  ],
+  "page_stats": [
+    {
+      "page_id": 0,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          366
+        ],
+        [
+          "Line",
+          116
+        ],
+        [
+          "Text",
+          10
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "ListItem",
+          3
+        ],
+        [
+          "Reference",
+          2
+        ],
+        [
+          "PageHeader",
+          1
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 1,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          693
+        ],
+        [
+          "Line",
+          143
+        ],
+        [
+          "Text",
+          16
+        ],
+        [
+          "SectionHeader",
+          4
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 2,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          166
+        ],
+        [
+          "Line",
+          49
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "Reference",
+          6
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "Caption",
+          3
+        ],
+        [
+          "Picture",
+          2
+        ],
+        [
+          "ListItem",
+          2
+        ],
+        [
+          "PictureGroup",
+          2
+        ],
+        [
+          "Footnote",
+          1
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 3,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          247
+        ],
+        [
+          "Line",
+          78
+        ],
+        [
+          "Reference",
+          20
+        ],
+        [
+          "ListItem",
+          18
+        ],
+        [
+          "Text",
+          3
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    }
+  ],
+  "debug_data_path": "debug_data/[2024-ICDE]ChatGraph Chat with Your Graphs"
+}

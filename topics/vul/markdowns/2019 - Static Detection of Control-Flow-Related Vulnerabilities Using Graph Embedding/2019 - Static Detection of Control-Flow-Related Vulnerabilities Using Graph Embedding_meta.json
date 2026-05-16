@@ -1,0 +1,1017 @@
+{
+  "table_of_contents": [
+    {
+      "title": "Static Detection of Control-Flow-Related\nVulnerabilities Using Graph Embedding",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          115.9453125,
+          86.81488037109375
+        ],
+        [
+          500.8359375,
+          86.81488037109375
+        ],
+        [
+          500.8359375,
+          136.07855224609375
+        ],
+        [
+          115.9453125,
+          136.07855224609375
+        ]
+      ]
+    },
+    {
+      "title": "I. INTRODUCTION",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          138.357421875,
+          459.80859375
+        ],
+        [
+          213.064453125,
+          459.80859375
+        ],
+        [
+          213.064453125,
+          471.5951232910156
+        ],
+        [
+          138.357421875,
+          471.5951232910156
+        ]
+      ]
+    },
+    {
+      "title": "II. DESIGN OF VGDETECTOR",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          372.041015625,
+          472.18359375
+        ],
+        [
+          493.4342956542969,
+          472.18359375
+        ],
+        [
+          493.4342956542969,
+          482.69769287109375
+        ],
+        [
+          372.041015625,
+          482.69769287109375
+        ]
+      ]
+    },
+    {
+      "title": "A. Overview of VGDETECTOR",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          313.470703125,
+          642.33984375
+        ],
+        [
+          437.185546875,
+          642.33984375
+        ],
+        [
+          437.185546875,
+          653.2382354736328
+        ],
+        [
+          313.470703125,
+          653.2382354736328
+        ]
+      ]
+    },
+    {
+      "title": "B. Pre-processing source code",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          313.171875,
+          616.6369476318359
+        ],
+        [
+          433.5014953613281,
+          616.6369476318359
+        ],
+        [
+          433.5014953613281,
+          626.1097564697266
+        ],
+        [
+          313.171875,
+          626.1097564697266
+        ]
+      ]
+    },
+    {
+      "title": "C. Constructing the CFG",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          57.076171875,
+          397.46832275390625
+        ],
+        [
+          157.13229370117188,
+          397.46832275390625
+        ],
+        [
+          157.13229370117188,
+          406.94110107421875
+        ],
+        [
+          57.076171875,
+          406.94110107421875
+        ]
+      ]
+    },
+    {
+      "title": "D. Basic Block Embedding",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          56.478515625,
+          589.2092742919922
+        ],
+        [
+          163.2327880859375,
+          589.2092742919922
+        ],
+        [
+          163.2327880859375,
+          598.6820831298828
+        ],
+        [
+          56.478515625,
+          598.6820831298828
+        ]
+      ]
+    },
+    {
+      "title": "E. Graph Embedding",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          311.677734375,
+          623.77734375
+        ],
+        [
+          398.0499572753906,
+          623.77734375
+        ],
+        [
+          398.0499572753906,
+          633.7011260986328
+        ],
+        [
+          311.677734375,
+          633.7011260986328
+        ]
+      ]
+    },
+    {
+      "title": "III. EXPERIMENTAL SETUP",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          376.822265625,
+          657.80859375
+        ],
+        [
+          488.583984375,
+          657.80859375
+        ],
+        [
+          488.583984375,
+          669.4068069458008
+        ],
+        [
+          376.822265625,
+          669.4068069458008
+        ]
+      ]
+    },
+    {
+      "title": "A. Creating the benchmark",
+      "heading_level": null,
+      "page_id": 5,
+      "polygon": [
+        [
+          56.478515625,
+          298.93359375
+        ],
+        [
+          163.72312927246094,
+          298.93359375
+        ],
+        [
+          163.72312927246094,
+          308.5481872558594
+        ],
+        [
+          56.478515625,
+          308.5481872558594
+        ]
+      ]
+    },
+    {
+      "title": "B. Training the neural network",
+      "heading_level": null,
+      "page_id": 5,
+      "polygon": [
+        [
+          314.068359375,
+          609.9888763427734
+        ],
+        [
+          436.587890625,
+          609.9888763427734
+        ],
+        [
+          436.587890625,
+          619.91015625
+        ],
+        [
+          314.068359375,
+          619.91015625
+        ]
+      ]
+    },
+    {
+      "title": "C. Evaluation Metrics",
+      "heading_level": null,
+      "page_id": 6,
+      "polygon": [
+        [
+          57.076171875,
+          626.87109375
+        ],
+        [
+          144.44764709472656,
+          626.87109375
+        ],
+        [
+          144.44764709472656,
+          637.5660400390625
+        ],
+        [
+          57.076171875,
+          637.5660400390625
+        ]
+      ]
+    },
+    {
+      "title": "IV. RESULTS AND ANALYSIS",
+      "heading_level": null,
+      "page_id": 6,
+      "polygon": [
+        [
+          373.53515625,
+          215.7890625
+        ],
+        [
+          492.4831237792969,
+          215.7890625
+        ],
+        [
+          492.4831237792969,
+          225.92608642578125
+        ],
+        [
+          373.53515625,
+          225.92608642578125
+        ]
+      ]
+    },
+    {
+      "title": "A. VGDETECTOR VS. Traditional Detection Tools",
+      "heading_level": null,
+      "page_id": 6,
+      "polygon": [
+        [
+          311.9765625,
+          341.0859375
+        ],
+        [
+          511.91400146484375,
+          341.0859375
+        ],
+        [
+          511.91400146484375,
+          350.9961853027344
+        ],
+        [
+          311.9765625,
+          350.9961853027344
+        ]
+      ]
+    },
+    {
+      "title": "B. VGDETECTOR VS. Token-based Embedding",
+      "heading_level": null,
+      "page_id": 7,
+      "polygon": [
+        [
+          55.58203125,
+          384.01171875
+        ],
+        [
+          242.47494506835938,
+          384.01171875
+        ],
+        [
+          242.47494506835938,
+          394.793212890625
+        ],
+        [
+          55.58203125,
+          394.793212890625
+        ]
+      ]
+    },
+    {
+      "title": "C. VGDETECTOR VS. VulDeepecker",
+      "heading_level": null,
+      "page_id": 7,
+      "polygon": [
+        [
+          311.9765625,
+          465.99609375
+        ],
+        [
+          459.151123046875,
+          465.99609375
+        ],
+        [
+          459.151123046875,
+          476.98480224609375
+        ],
+        [
+          311.9765625,
+          476.98480224609375
+        ]
+      ]
+    },
+    {
+      "title": "D. False Positives and False Negatives of VGDETECTOR",
+      "heading_level": null,
+      "page_id": 8,
+      "polygon": [
+        [
+          53.7890625,
+          342.24609375
+        ],
+        [
+          281.8231201171875,
+          342.24609375
+        ],
+        [
+          281.8231201171875,
+          352.145751953125
+        ],
+        [
+          53.7890625,
+          352.145751953125
+        ]
+      ]
+    },
+    {
+      "title": "V. THREATS TO VALIDITY",
+      "heading_level": null,
+      "page_id": 8,
+      "polygon": [
+        [
+          117.73828125,
+          626.5540008544922
+        ],
+        [
+          228.06903076171875,
+          626.5540008544922
+        ],
+        [
+          228.06903076171875,
+          636.0270080566406
+        ],
+        [
+          117.73828125,
+          636.0270080566406
+        ]
+      ]
+    },
+    {
+      "title": "VI. RELATED WORK",
+      "heading_level": null,
+      "page_id": 8,
+      "polygon": [
+        [
+          391.46484375,
+          204.39532470703125
+        ],
+        [
+          474.4555358886719,
+          204.39532470703125
+        ],
+        [
+          474.4555358886719,
+          213.86810302734375
+        ],
+        [
+          391.46484375,
+          213.86810302734375
+        ]
+      ]
+    },
+    {
+      "title": "VII. CONCLUSION",
+      "heading_level": null,
+      "page_id": 9,
+      "polygon": [
+        [
+          137.162109375,
+          189.10546875
+        ],
+        [
+          214.259765625,
+          189.10546875
+        ],
+        [
+          214.259765625,
+          198.91455078125
+        ],
+        [
+          137.162109375,
+          198.91455078125
+        ]
+      ]
+    },
+    {
+      "title": "VIII. ACKNOWLEDGE",
+      "heading_level": null,
+      "page_id": 9,
+      "polygon": [
+        [
+          129.09375,
+          335.2238464355469
+        ],
+        [
+          220.51388549804688,
+          335.2238464355469
+        ],
+        [
+          220.51388549804688,
+          344.6966552734375
+        ],
+        [
+          129.09375,
+          344.6966552734375
+        ]
+      ]
+    },
+    {
+      "title": "REFERENCES",
+      "heading_level": null,
+      "page_id": 9,
+      "polygon": [
+        [
+          148.91073608398438,
+          422.296875
+        ],
+        [
+          202.0078125,
+          422.296875
+        ],
+        [
+          202.0078125,
+          433.6439208984375
+        ],
+        [
+          148.91073608398438,
+          433.6439208984375
+        ]
+      ]
+    }
+  ],
+  "page_stats": [
+    {
+      "page_id": 0,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          209
+        ],
+        [
+          "Line",
+          99
+        ],
+        [
+          "Text",
+          10
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "PageFooter",
+          2
+        ],
+        [
+          "PageHeader",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 1,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          209
+        ],
+        [
+          "Line",
+          93
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "ListItem",
+          5
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          2
+        ],
+        [
+          "Code",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 2,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          328
+        ],
+        [
+          "Line",
+          134
+        ],
+        [
+          "Text",
+          9
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 3,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          241
+        ],
+        [
+          "Line",
+          111
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "Figure",
+          3
+        ],
+        [
+          "Caption",
+          3
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "FigureGroup",
+          3
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 4,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          347
+        ],
+        [
+          "Line",
+          100
+        ],
+        [
+          "TableCell",
+          10
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "Equation",
+          2
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "Picture",
+          1
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ],
+        [
+          "PictureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 5,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          306
+        ],
+        [
+          "Line",
+          105
+        ],
+        [
+          "TableCell",
+          70
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "ListItem",
+          3
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 6,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          305
+        ],
+        [
+          "Line",
+          107
+        ],
+        [
+          "Text",
+          9
+        ],
+        [
+          "ListItem",
+          3
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 7,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          522
+        ],
+        [
+          "TableCell",
+          150
+        ],
+        [
+          "Line",
+          124
+        ],
+        [
+          "Text",
+          10
+        ],
+        [
+          "Table",
+          3
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "PageHeader",
+          1
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 8,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          229
+        ],
+        [
+          "Line",
+          110
+        ],
+        [
+          "Text",
+          12
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 9,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          364
+        ],
+        [
+          "Line",
+          115
+        ],
+        [
+          "ListItem",
+          35
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "Text",
+          2
+        ],
+        [
+          "ListGroup",
+          2
+        ],
+        [
+          "Code",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    }
+  ],
+  "debug_data_path": "debug_data/2019 - Static Detection of Control-Flow-Related Vulnerabilities Using Graph Embedding"
+}

@@ -1,0 +1,793 @@
+{
+  "table_of_contents": [
+    {
+      "title": "VulSniper: Focus Your Attention to Shoot Fine-Grained Vulnerabilities",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          87.2578125,
+          88.8731689453125
+        ],
+        [
+          523.91552734375,
+          88.8731689453125
+        ],
+        [
+          523.91552734375,
+          103.21917724609375
+        ],
+        [
+          87.2578125,
+          103.21917724609375
+        ]
+      ]
+    },
+    {
+      "title": "Abstract",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          151.505859375,
+          247.5
+        ],
+        [
+          197.74261474609375,
+          247.5
+        ],
+        [
+          197.74261474609375,
+          260.30438232421875
+        ],
+        [
+          151.505859375,
+          260.30438232421875
+        ]
+      ]
+    },
+    {
+      "title": "1 Introduction",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          54.000057220458984,
+          576.2021179199219
+        ],
+        [
+          136.8123321533203,
+          576.2021179199219
+        ],
+        [
+          136.8123321533203,
+          588.1571197509766
+        ],
+        [
+          54.000057220458984,
+          588.1571197509766
+        ]
+      ]
+    },
+    {
+      "title": "2 Related Work",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          314.068359375,
+          490.1722106933594
+        ],
+        [
+          404.088623046875,
+          490.1722106933594
+        ],
+        [
+          404.088623046875,
+          502.127197265625
+        ],
+        [
+          314.068359375,
+          502.127197265625
+        ]
+      ]
+    },
+    {
+      "title": "3 Encoding Code Features",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          52.892578125,
+          512.4859924316406
+        ],
+        [
+          196.9458770751953,
+          512.4859924316406
+        ],
+        [
+          196.9458770751953,
+          524.4409790039062
+        ],
+        [
+          52.892578125,
+          524.4409790039062
+        ]
+      ]
+    },
+    {
+      "title": "3.1 Generating Code Property Graph",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          53.19140625,
+          592.0028076171875
+        ],
+        [
+          236.21307373046875,
+          592.0028076171875
+        ],
+        [
+          236.21307373046875,
+          602.9118041992188
+        ],
+        [
+          53.19140625,
+          602.9118041992188
+        ]
+      ]
+    },
+    {
+      "title": "3.2 Encoding Feature Tensor",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          313.470703125,
+          365.6556701660156
+        ],
+        [
+          456.8606262207031,
+          365.6556701660156
+        ],
+        [
+          456.8606262207031,
+          376.5646667480469
+        ],
+        [
+          313.470703125,
+          376.5646667480469
+        ]
+      ]
+    },
+    {
+      "title": "4 Attention-based Model",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          312.873046875,
+          544.9550018310547
+        ],
+        [
+          450.1512756347656,
+          544.9550018310547
+        ],
+        [
+          450.1512756347656,
+          556.9100036621094
+        ],
+        [
+          312.873046875,
+          556.9100036621094
+        ]
+      ]
+    },
+    {
+      "title": "4.1 Overall Structure",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          311.677734375,
+          602.12109375
+        ],
+        [
+          421.9518127441406,
+          602.12109375
+        ],
+        [
+          421.9518127441406,
+          613.7348327636719
+        ],
+        [
+          311.677734375,
+          613.7348327636719
+        ]
+      ]
+    },
+    {
+      "title": "4.2 Attention Module",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          51.99609375,
+          397.93359375
+        ],
+        [
+          161.26815795898438,
+          397.93359375
+        ],
+        [
+          161.26815795898438,
+          410.0489196777344
+        ],
+        [
+          51.99609375,
+          410.0489196777344
+        ]
+      ]
+    },
+    {
+      "title": "5 Experiments",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          311.9765625,
+          212.8092041015625
+        ],
+        [
+          398.0155029296875,
+          212.8092041015625
+        ],
+        [
+          398.0155029296875,
+          225.0703125
+        ],
+        [
+          311.9765625,
+          225.0703125
+        ]
+      ]
+    },
+    {
+      "title": "5.1 Experiment Settings",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          313.470703125,
+          270.87005615234375
+        ],
+        [
+          434.3881530761719,
+          270.87005615234375
+        ],
+        [
+          434.3881530761719,
+          281.91796875
+        ],
+        [
+          313.470703125,
+          281.91796875
+        ]
+      ]
+    },
+    {
+      "title": "5.2 Experiment Results",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          314.068359375,
+          594.3667755126953
+        ],
+        [
+          431.806640625,
+          594.3667755126953
+        ],
+        [
+          431.806640625,
+          605.2757720947266
+        ],
+        [
+          314.068359375,
+          605.2757720947266
+        ]
+      ]
+    },
+    {
+      "title": "6 Conclusion",
+      "heading_level": null,
+      "page_id": 5,
+      "polygon": [
+        [
+          314.3671875,
+          458.3171691894531
+        ],
+        [
+          390.0654296875,
+          458.3171691894531
+        ],
+        [
+          390.0654296875,
+          470.27215576171875
+        ],
+        [
+          314.3671875,
+          470.27215576171875
+        ]
+      ]
+    },
+    {
+      "title": "Acknowledgments",
+      "heading_level": null,
+      "page_id": 5,
+      "polygon": [
+        [
+          313.76953125,
+          654.3521270751953
+        ],
+        [
+          408.5240173339844,
+          654.3521270751953
+        ],
+        [
+          408.5240173339844,
+          666.3071212768555
+        ],
+        [
+          313.76953125,
+          666.3071212768555
+        ]
+      ]
+    },
+    {
+      "title": "References",
+      "heading_level": null,
+      "page_id": 6,
+      "polygon": [
+        [
+          53.7890625,
+          54.7872314453125
+        ],
+        [
+          109.54292297363281,
+          54.7872314453125
+        ],
+        [
+          109.54292297363281,
+          66.74224853515625
+        ],
+        [
+          53.7890625,
+          66.74224853515625
+        ]
+      ]
+    }
+  ],
+  "page_stats": [
+    {
+      "page_id": 0,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          304
+        ],
+        [
+          "Line",
+          109
+        ],
+        [
+          "Text",
+          8
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "PageHeader",
+          1
+        ],
+        [
+          "Footnote",
+          1
+        ],
+        [
+          "Code",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 1,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          240
+        ],
+        [
+          "Line",
+          96
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "ListItem",
+          3
+        ],
+        [
+          "PageHeader",
+          1
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "Footnote",
+          1
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 2,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          571
+        ],
+        [
+          "Line",
+          141
+        ],
+        [
+          "Text",
+          10
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "Equation",
+          2
+        ],
+        [
+          "Footnote",
+          2
+        ],
+        [
+          "PageHeader",
+          1
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 3,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          700
+        ],
+        [
+          "Line",
+          107
+        ],
+        [
+          "Text",
+          14
+        ],
+        [
+          "Equation",
+          4
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "ListItem",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "PageHeader",
+          1
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Picture",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ],
+        [
+          "PictureGroup",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 4,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          400
+        ],
+        [
+          "Line",
+          111
+        ],
+        [
+          "TableCell",
+          12
+        ],
+        [
+          "Text",
+          10
+        ],
+        [
+          "SectionHeader",
+          4
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "PageHeader",
+          1
+        ],
+        [
+          "Picture",
+          1
+        ],
+        [
+          "Equation",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "Footnote",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "PictureGroup",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 5,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          230
+        ],
+        [
+          "Line",
+          116
+        ],
+        [
+          "TableCell",
+          63
+        ],
+        [
+          "Text",
+          8
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "Footnote",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "PageHeader",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 6,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          386
+        ],
+        [
+          "Line",
+          107
+        ],
+        [
+          "ListItem",
+          26
+        ],
+        [
+          "ListGroup",
+          2
+        ],
+        [
+          "PageHeader",
+          1
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    }
+  ],
+  "debug_data_path": "debug_data/2019 - VulSniper Focus Your Attention to Shoot Fine-Grained Vulnerabilities"
+}

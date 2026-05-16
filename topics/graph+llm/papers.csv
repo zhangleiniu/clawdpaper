@@ -1,0 +1,23 @@
+filename,title,year,venue,bib_key
+[2024-Neurips]GLBench- A Comprehensive Benchmark for Graph with Large Language Models.pdf,GLBench: A Comprehensive Benchmark for Graph with Large Language Models,2024,Neurips,li2024glbench
+[2024-Neurips]LLMs as Zero-shot Graph Learners- Alignment of GNN Representations with LLM Token Embeddings.pdf,LLMs as Zero-shot Graph Learners: Alignment of GNN Representations with LLM Token Embeddings,2024,arXiv,wang2024llmszeroshotgraphlearners
+[2025-ACM]Graph Machine Learning in the Era of Large Language Models (LLMs).pdf,Graph Machine Learning in the Era of Large Language Models (LLMs),2025,ACM TIST ,wang2025graph
+[2025-CVPR]SKE-Layout- Spatial Knowledge Enhanced Layout Generation with LLMs.pdf,SKE-Layout: Spatial Knowledge Enhanced Layout Generation with LLMs,2025,CVPR,wang2025ske
+[2025-Neurips]GAP- Graph-based Agent Planning with Parallel Tool Use and Reinforcement Learning.pdf,GAP: Graph-based Agent Planning with Parallel Tool Use and Reinforcement Learning,2025,Neurips,wu2025gap
+[2025-Neurips]One Prompt Fits All- Universal Graph Adaptation for Pretrained Models.pdf,One Prompt Fits All: Universal Graph Adaptation for Pretrained Models,2025,Neurips,huang2026one
+[2025, IEEE]LLM and GNN are Complementary- Distilling LLM for Multimodal Graph Learning.pdf,LLM and GNN are Complementary: Distilling LLM for Multimodal Graph Learning,2025,IEEE Big Data,xu2025llm
+[2022-ACM]GPPT- Graph Pre-training and Prompt Tuning to Generalize Graph Neural Networks.pdf,GPPT: Graph Pre-training and Prompt Tuning to Generalize Graph Neural Networks,2022,ACM,sun2022gppt
+[2023-ACM]Exploring the Potential of Large Language Models (LLMs) in Learning on Graphs.pdf,Exploring the Potential of Large Language Models (LLMs) in Learning on Graphs,2023,ACM,chen2024exploringpotentiallargelanguage
+[2023-arXiV]Evaluating the Effectiveness of Large Language Models in Representing Textual Descriptions of Geometry and Spatial Relations.pdf,Evaluating the Effectiveness of Large Language Models in Representing Textual Descriptions of Geometry and Spatial Relations,2023,arXiv,ji2023evaluating
+[2024-ACM]Can we Soft Prompt LLMs for Graph Learning Tasks_.pdf,Can we Soft Prompt LLMs for Graph Learning Tasks?,2024,ACM,Liu_2024
+[2024-EMNLP]Can LLM Graph Reasoning Generalize beyond Pattern Memorization_.pdf,Can LLM Graph Reasoning Generalize beyond Pattern Memorization?,2024,EMNLP,zhang2024can
+[2024-Neurips]Can Graph Learning Improve Planning in LLM-based Agents_.pdf,Can Graph Learning Improve Planning in LLM-based Agents?,2024,neurips,wu2024can
+[2026-arXiv]AgentGL- Towards Agentic Graph Learning with LLMs via Reinforcement Learning.pdf, AgentGL: Towards Agentic Graph Learning with LLMs via Reinforcement Learning,2026,arXiV,sun2026agentgl
+[2026-arXiV]GraphSearch-Agentic Search-Augmented Reasoning for Zero-Shot Graph Learning.pdf,GRAPHSEARCH:AGENTIC SEARCH-AUGMENTED REASONING FOR ZERO-SHOT GRAPH LEARNING,2026,arXiV,liu2026graphsearch
+[2026-ACM]Graph2text or Graph2token- A Perspective of Large Language Models for Graph Learning.pdf,Graph2text or Graph2token: A Perspective of Large Language Models for Graph Learning,2026,ACM,yu2026graph2text
+[2026-arXiV]Colorful Talks with Graphs- Human-Interpretable Graph Encodings for Large Language Models.pdf,Colorful Talks with Graphs: Human-Interpretable Graph Encodings for Large Language Models,2026,arXiV,zangari2026colorful
+[2026-arXiV]LoReC- Rethinking Large Language Models for Graph Data Analysis.pdf, LoReC: Rethinking Large Language Models for Graph Data Analysis,2026,arXiV,zhan2026lorec
+[2026-arXiV]Riemannian Geometry Speaks Louder Than Words- From Graph Foundation Model to Next-Generation Graph Intelligence.pdf,Riemannian Geometry Speaks Louder Than Words: From Graph Foundation Model to Next-Generation Graph Intelligence,2026,arXiV,yu2026riemannian
+[2026-arXiV]Unlocking Graph Structure Learning with Tree-Guided Large Language Models.pdf,Unlocking Graph Structure Learning with Tree-Guided Large Language Models,2026,arXiV,zhangunlocking
+[2026-CVPR]GraphVLM- Benchmarking Vision Language Models for Multimodal Graph Learning.pdf,GraphVLM: Benchmarking Vision Language Models for Multimodal Graph Learning,2026,CVPR,liu2026graphvlm
+[2026-CVPR]Mario- Multimodal Graph Reasoning with Large Language Models.pdf,Mario: Multimodal Graph Reasoning with Large Language Models,2026,CVPR,sun2026mario

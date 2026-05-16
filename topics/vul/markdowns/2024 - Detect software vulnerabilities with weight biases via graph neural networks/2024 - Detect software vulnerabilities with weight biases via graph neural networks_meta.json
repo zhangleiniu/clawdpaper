@@ -1,0 +1,1602 @@
+{
+  "table_of_contents": [
+    {
+      "title": "Expert Systems With Applications",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          195.5625,
+          86.068359375
+        ],
+        [
+          400.4375,
+          86.068359375
+        ],
+        [
+          400.4375,
+          101.10009765625
+        ],
+        [
+          195.5625,
+          101.10009765625
+        ]
+      ]
+    },
+    {
+      "title": "Detect software vulnerabilities with weight biases via graph neural networks",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          37.587005615234375,
+          166.708984375
+        ],
+        [
+          484.25,
+          166.708984375
+        ],
+        [
+          484.25,
+          180.69879150390625
+        ],
+        [
+          37.587005615234375,
+          180.69879150390625
+        ]
+      ]
+    },
+    {
+      "title": "A R T I C L E I N F O",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          36.0859375,
+          267.8974609375
+        ],
+        [
+          132.20941162109375,
+          267.8974609375
+        ],
+        [
+          132.20941162109375,
+          277.296875
+        ],
+        [
+          36.0859375,
+          277.296875
+        ]
+      ]
+    },
+    {
+      "title": "Keywords:\nSoftware vulnerabilities\nWeight biases\nGated Graph Neural Network",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          36.66796875,
+          288.9481506347656
+        ],
+        [
+          119.494384765625,
+          288.9481506347656
+        ],
+        [
+          119.494384765625,
+          321.0359802246094
+        ],
+        [
+          36.66796875,
+          321.0359802246094
+        ]
+      ]
+    },
+    {
+      "title": "A B S T R A C T",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          201.9969940185547,
+          267.8974609375
+        ],
+        [
+          267.734375,
+          267.8974609375
+        ],
+        [
+          267.734375,
+          277.266845703125
+        ],
+        [
+          201.9969940185547,
+          277.266845703125
+        ]
+      ]
+    },
+    {
+      "title": "1. Introduction",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          36.376953125,
+          420.6494140625
+        ],
+        [
+          96.75703430175781,
+          420.6494140625
+        ],
+        [
+          96.75703430175781,
+          431.9856872558594
+        ],
+        [
+          36.376953125,
+          431.9856872558594
+        ]
+      ]
+    },
+    {
+      "title": "2. Related work",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          306.439453125,
+          544.7119140625
+        ],
+        [
+          368.8664245605469,
+          544.7119140625
+        ],
+        [
+          368.8664245605469,
+          554.5589904785156
+        ],
+        [
+          306.439453125,
+          554.5589904785156
+        ]
+      ]
+    },
+    {
+      "title": "2.1. The representation of code",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          304.40234375,
+          566.4228515625
+        ],
+        [
+          412.66015625,
+          566.4228515625
+        ],
+        [
+          412.66015625,
+          575.4096221923828
+        ],
+        [
+          304.40234375,
+          575.4096221923828
+        ]
+      ]
+    },
+    {
+      "title": "2.2. The training module of model",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          37.25,
+          668.7744140625
+        ],
+        [
+          154.8203125,
+          668.7744140625
+        ],
+        [
+          154.8203125,
+          678.3533706665039
+        ],
+        [
+          37.25,
+          678.3533706665039
+        ]
+      ]
+    },
+    {
+      "title": "2.3. Graph neural networks",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          306.439453125,
+          420.3936462402344
+        ],
+        [
+          401.310546875,
+          420.3936462402344
+        ],
+        [
+          401.310546875,
+          429.17871093749994
+        ],
+        [
+          306.439453125,
+          429.17871093749994
+        ]
+      ]
+    },
+    {
+      "title": "3. Model",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          37.58700180053711,
+          300.8515625
+        ],
+        [
+          72.3207015991211,
+          300.8515625
+        ],
+        [
+          72.3207015991211,
+          310.56170654296875
+        ],
+        [
+          37.58700180053711,
+          310.56170654296875
+        ]
+      ]
+    },
+    {
+      "title": "3.1. Overview",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          37.541015625,
+          322.5625
+        ],
+        [
+          85.849609375,
+          322.5625
+        ],
+        [
+          85.849609375,
+          331.7743225097656
+        ],
+        [
+          37.541015625,
+          331.7743225097656
+        ]
+      ]
+    },
+    {
+      "title": "3.2. Graph embedding component",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          36.958984375,
+          563.3212890625
+        ],
+        [
+          152.0376434326172,
+          563.3212890625
+        ],
+        [
+          152.0376434326172,
+          574.0613250732422
+        ],
+        [
+          36.958984375,
+          574.0613250732422
+        ]
+      ]
+    },
+    {
+      "title": "3.3. GGNN component",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          306.60400390625,
+          498.18847656249994
+        ],
+        [
+          386.759765625,
+          498.18847656249994
+        ],
+        [
+          386.759765625,
+          507.8413391113281
+        ],
+        [
+          306.60400390625,
+          507.8413391113281
+        ]
+      ]
+    },
+    {
+      "title": "3.3.1. Graph-level prediction",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          305.56640625,
+          712.1962890625
+        ],
+        [
+          404.1739807128906,
+          712.1962890625
+        ],
+        [
+          404.1739807128906,
+          721.7833251953125
+        ],
+        [
+          305.56640625,
+          721.7833251953125
+        ]
+      ]
+    },
+    {
+      "title": "3.4. Weighted component",
+      "heading_level": null,
+      "page_id": 5,
+      "polygon": [
+        [
+          36.376953125,
+          259.755859375
+        ],
+        [
+          124.263671875,
+          259.755859375
+        ],
+        [
+          124.263671875,
+          269.4632568359375
+        ],
+        [
+          36.376953125,
+          269.4632568359375
+        ]
+      ]
+    },
+    {
+      "title": "4. Experiment setup",
+      "heading_level": null,
+      "page_id": 5,
+      "polygon": [
+        [
+          36.66796875,
+          588.1337890625
+        ],
+        [
+          115.82421875,
+          588.1337890625
+        ],
+        [
+          115.82421875,
+          599.0836944580078
+        ],
+        [
+          36.66796875,
+          599.0836944580078
+        ]
+      ]
+    },
+    {
+      "title": "4.1. Dataset",
+      "heading_level": null,
+      "page_id": 5,
+      "polygon": [
+        [
+          36.0859375,
+          609.8447265625
+        ],
+        [
+          79.70105743408203,
+          609.8447265625
+        ],
+        [
+          79.70105743408203,
+          619.5663299560547
+        ],
+        [
+          36.0859375,
+          619.5663299560547
+        ]
+      ]
+    },
+    {
+      "title": "4.2. BaseLines",
+      "heading_level": null,
+      "page_id": 5,
+      "polygon": [
+        [
+          305.275390625,
+          138.01953125
+        ],
+        [
+          356.162109375,
+          138.01953125
+        ],
+        [
+          356.162109375,
+          147.31134033203125
+        ],
+        [
+          305.275390625,
+          147.31134033203125
+        ]
+      ]
+    },
+    {
+      "title": "4.3. Evaluation metrics",
+      "heading_level": null,
+      "page_id": 5,
+      "polygon": [
+        [
+          304.693359375,
+          320.6240234375
+        ],
+        [
+          385.5638122558594,
+          320.6240234375
+        ],
+        [
+          385.5638122558594,
+          328.9654846191406
+        ],
+        [
+          304.693359375,
+          328.9654846191406
+        ]
+      ]
+    },
+    {
+      "title": "4.4. Training details",
+      "heading_level": null,
+      "page_id": 6,
+      "polygon": [
+        [
+          36.66796875,
+          300.076171875
+        ],
+        [
+          106.86312103271484,
+          300.076171875
+        ],
+        [
+          106.86312103271484,
+          309.5493469238281
+        ],
+        [
+          36.66796875,
+          309.5493469238281
+        ]
+      ]
+    },
+    {
+      "title": "5. Experimental results",
+      "heading_level": null,
+      "page_id": 6,
+      "polygon": [
+        [
+          37.25,
+          395.8369140625
+        ],
+        [
+          127.42597961425781,
+          395.8369140625
+        ],
+        [
+          127.42597961425781,
+          404.9707336425781
+        ],
+        [
+          37.25,
+          404.9707336425781
+        ]
+      ]
+    },
+    {
+      "title": "5.1. How does the performance of GDSV compared with baselines?",
+      "heading_level": null,
+      "page_id": 6,
+      "polygon": [
+        [
+          36.66796875,
+          448.56347656249994
+        ],
+        [
+          264.1052551269531,
+          448.56347656249994
+        ],
+        [
+          264.1052551269531,
+          458.31036376953125
+        ],
+        [
+          36.66796875,
+          458.31036376953125
+        ]
+      ]
+    },
+    {
+      "title": "5.2. How sensitive are the parameters of the model?",
+      "heading_level": null,
+      "page_id": 6,
+      "polygon": [
+        [
+          305.56640625,
+          295.423828125
+        ],
+        [
+          482.8707580566406,
+          295.423828125
+        ],
+        [
+          482.8707580566406,
+          303.9656677246094
+        ],
+        [
+          305.56640625,
+          303.9656677246094
+        ]
+      ]
+    },
+    {
+      "title": "5.2.1. How effective is different graph embedding site on GDSV?",
+      "heading_level": null,
+      "page_id": 6,
+      "polygon": [
+        [
+          306.1484375,
+          315.583984375
+        ],
+        [
+          524.4028930664062,
+          315.583984375
+        ],
+        [
+          524.4028930664062,
+          324.8456726074219
+        ],
+        [
+          306.1484375,
+          324.8456726074219
+        ]
+      ]
+    },
+    {
+      "title": "5.2.2. What is the performance of GDSV under different loss functions?",
+      "heading_level": null,
+      "page_id": 7,
+      "polygon": [
+        [
+          36.0859375,
+          702.8916015625
+        ],
+        [
+          280.5390625,
+          702.8916015625
+        ],
+        [
+          280.5390625,
+          711.4208984375
+        ],
+        [
+          36.0859375,
+          711.4208984375
+        ]
+      ]
+    },
+    {
+      "title": "5.2.3. What is the performance of GDSV under different parameter settings?",
+      "heading_level": null,
+      "page_id": 8,
+      "polygon": [
+        [
+          36.66796875,
+          618.4459533691406
+        ],
+        [
+          289.26953125,
+          618.4459533691406
+        ],
+        [
+          289.26953125,
+          627.6787109375
+        ],
+        [
+          36.66796875,
+          627.6787109375
+        ]
+      ]
+    },
+    {
+      "title": "5.2.4. What is the performance of GDSV under different vulnerable samples\nproportion?",
+      "heading_level": null,
+      "page_id": 8,
+      "polygon": [
+        [
+          304.984375,
+          406.4331359863281
+        ],
+        [
+          557.4867553710938,
+          406.4331359863281
+        ],
+        [
+          557.4867553710938,
+          424.8642272949219
+        ],
+        [
+          304.984375,
+          424.8642272949219
+        ]
+      ]
+    },
+    {
+      "title": "6. Threats to validity",
+      "heading_level": null,
+      "page_id": 10,
+      "polygon": [
+        [
+          36.0859375,
+          640.8603515625
+        ],
+        [
+          119.36022186279297,
+          640.8603515625
+        ],
+        [
+          119.36022186279297,
+          649.3896484375
+        ],
+        [
+          36.0859375,
+          649.3896484375
+        ]
+      ]
+    },
+    {
+      "title": "6.1. Internal validity",
+      "heading_level": null,
+      "page_id": 10,
+      "polygon": [
+        [
+          36.66796875,
+          690.4853515625
+        ],
+        [
+          108.26586151123047,
+          690.4853515625
+        ],
+        [
+          108.26586151123047,
+          700.793327331543
+        ],
+        [
+          36.66796875,
+          700.793327331543
+        ]
+      ]
+    },
+    {
+      "title": "6.2. External validity",
+      "heading_level": null,
+      "page_id": 10,
+      "polygon": [
+        [
+          306.1484375,
+          388.0830078125
+        ],
+        [
+          379.2116394042969,
+          388.0830078125
+        ],
+        [
+          379.2116394042969,
+          397.67132568359375
+        ],
+        [
+          306.1484375,
+          397.67132568359375
+        ]
+      ]
+    },
+    {
+      "title": "6.3. Construct validity",
+      "heading_level": null,
+      "page_id": 10,
+      "polygon": [
+        [
+          306.439453125,
+          501.29003906249994
+        ],
+        [
+          382.8699035644531,
+          501.29003906249994
+        ],
+        [
+          382.8699035644531,
+          512.5943298339844
+        ],
+        [
+          306.439453125,
+          512.5943298339844
+        ]
+      ]
+    },
+    {
+      "title": "7. Conclusion",
+      "heading_level": null,
+      "page_id": 10,
+      "polygon": [
+        [
+          306.1484375,
+          619.1494140625
+        ],
+        [
+          359.916015625,
+          619.1494140625
+        ],
+        [
+          359.916015625,
+          627.6787109375
+        ],
+        [
+          306.1484375,
+          627.6787109375
+        ]
+      ]
+    },
+    {
+      "title": "Code availability",
+      "heading_level": null,
+      "page_id": 11,
+      "polygon": [
+        [
+          36.376953125,
+          327.990234375
+        ],
+        [
+          102.28028106689453,
+          327.990234375
+        ],
+        [
+          102.28028106689453,
+          338.1287841796875
+        ],
+        [
+          36.376953125,
+          338.1287841796875
+        ]
+      ]
+    },
+    {
+      "title": "CRediT authorship contribution statement",
+      "heading_level": null,
+      "page_id": 11,
+      "polygon": [
+        [
+          37.25,
+          392.7353515625
+        ],
+        [
+          199.44374084472656,
+          392.7353515625
+        ],
+        [
+          199.44374084472656,
+          402.28277587890625
+        ],
+        [
+          37.25,
+          402.28277587890625
+        ]
+      ]
+    },
+    {
+      "title": "Declaration of competing interest",
+      "heading_level": null,
+      "page_id": 11,
+      "polygon": [
+        [
+          36.958984375,
+          479.4976501464844
+        ],
+        [
+          166.0968780517578,
+          479.4976501464844
+        ],
+        [
+          166.0968780517578,
+          488.10839843749994
+        ],
+        [
+          36.958984375,
+          488.10839843749994
+        ]
+      ]
+    },
+    {
+      "title": "Data availability",
+      "heading_level": null,
+      "page_id": 11,
+      "polygon": [
+        [
+          36.376953125,
+          541.6103515625
+        ],
+        [
+          101.0768051147461,
+          541.6103515625
+        ],
+        [
+          101.0768051147461,
+          551.6217193603516
+        ],
+        [
+          36.376953125,
+          551.6217193603516
+        ]
+      ]
+    },
+    {
+      "title": "Acknowledgments",
+      "heading_level": null,
+      "page_id": 11,
+      "polygon": [
+        [
+          36.0859375,
+          586.7716369628906
+        ],
+        [
+          107.1579818725586,
+          586.7716369628906
+        ],
+        [
+          107.1579818725586,
+          596.6630859375
+        ],
+        [
+          36.0859375,
+          596.6630859375
+        ]
+      ]
+    },
+    {
+      "title": "References",
+      "heading_level": null,
+      "page_id": 11,
+      "polygon": [
+        [
+          305.56640625,
+          55.05273437499999
+        ],
+        [
+          347.77752685546875,
+          55.05273437499999
+        ],
+        [
+          347.77752685546875,
+          63.927734375
+        ],
+        [
+          305.56640625,
+          63.927734375
+        ]
+      ]
+    }
+  ],
+  "page_stats": [
+    {
+      "page_id": 0,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          274
+        ],
+        [
+          "Line",
+          82
+        ],
+        [
+          "Text",
+          8
+        ],
+        [
+          "SectionHeader",
+          6
+        ],
+        [
+          "Reference",
+          5
+        ],
+        [
+          "ListItem",
+          4
+        ],
+        [
+          "Picture",
+          3
+        ],
+        [
+          "PageFooter",
+          2
+        ],
+        [
+          "PageHeader",
+          1
+        ],
+        [
+          "Footnote",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 1,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          347
+        ],
+        [
+          "Line",
+          132
+        ],
+        [
+          "Text",
+          9
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 2,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          398
+        ],
+        [
+          "Line",
+          132
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 3,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          374
+        ],
+        [
+          "Line",
+          116
+        ],
+        [
+          "Text",
+          10
+        ],
+        [
+          "SectionHeader",
+          4
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Equation",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "Reference",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 4,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          334
+        ],
+        [
+          "Line",
+          157
+        ],
+        [
+          "Text",
+          9
+        ],
+        [
+          "Equation",
+          4
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Figure",
+          2
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "FigureGroup",
+          2
+        ],
+        [
+          "Reference",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 5,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          575
+        ],
+        [
+          "Line",
+          157
+        ],
+        [
+          "Text",
+          16
+        ],
+        [
+          "TableCell",
+          16
+        ],
+        [
+          "Equation",
+          10
+        ],
+        [
+          "SectionHeader",
+          5
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ],
+        [
+          "Reference",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 6,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          440
+        ],
+        [
+          "Line",
+          126
+        ],
+        [
+          "TableCell",
+          60
+        ],
+        [
+          "Text",
+          11
+        ],
+        [
+          "SectionHeader",
+          5
+        ],
+        [
+          "Reference",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "Table",
+          2
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 7,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          135
+        ],
+        [
+          "Line",
+          49
+        ],
+        [
+          "TableCell",
+          42
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "Caption",
+          3
+        ],
+        [
+          "Reference",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Figure",
+          2
+        ],
+        [
+          "FigureGroup",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 8,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          494
+        ],
+        [
+          "Line",
+          130
+        ],
+        [
+          "TableCell",
+          42
+        ],
+        [
+          "Text",
+          11
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ],
+        [
+          "Reference",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 9,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          57
+        ],
+        [
+          "Line",
+          22
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "Figure",
+          3
+        ],
+        [
+          "Caption",
+          3
+        ],
+        [
+          "FigureGroup",
+          3
+        ],
+        [
+          "Reference",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 10,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          295
+        ],
+        [
+          "Line",
+          84
+        ],
+        [
+          "TableCell",
+          24
+        ],
+        [
+          "Text",
+          9
+        ],
+        [
+          "SectionHeader",
+          5
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "Reference",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 11,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          488
+        ],
+        [
+          "Line",
+          156
+        ],
+        [
+          "ListItem",
+          28
+        ],
+        [
+          "Reference",
+          28
+        ],
+        [
+          "Text",
+          8
+        ],
+        [
+          "SectionHeader",
+          6
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 12,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          351
+        ],
+        [
+          "Line",
+          109
+        ],
+        [
+          "ListItem",
+          33
+        ],
+        [
+          "Reference",
+          33
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          2
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    }
+  ],
+  "debug_data_path": "debug_data/2024 - Detect software vulnerabilities with weight biases via graph neural networks"
+}
