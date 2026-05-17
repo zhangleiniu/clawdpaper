@@ -1,0 +1,1531 @@
+{
+  "table_of_contents": [
+    {
+      "title": "Boosting with Fewer Tokens: Multi-Query\nOptimization for LLMs Using Node Text and\nNeighbor Cues",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          89.6484375,
+          94.5233154296875
+        ],
+        [
+          514.1219482421875,
+          94.5233154296875
+        ],
+        [
+          514.1219482421875,
+          170.8768310546875
+        ],
+        [
+          89.6484375,
+          170.8768310546875
+        ]
+      ]
+    },
+    {
+      "title": "I. INTRODUCTION",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          141.046875,
+          549.52734375
+        ],
+        [
+          215.51260375976562,
+          549.52734375
+        ],
+        [
+          215.51260375976562,
+          560.3322296142578
+        ],
+        [
+          141.046875,
+          560.3322296142578
+        ]
+      ]
+    },
+    {
+      "title": "II. RELATED WORK",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          389.671875,
+          602.12109375
+        ],
+        [
+          473.0987854003906,
+          602.12109375
+        ],
+        [
+          473.0987854003906,
+          612.6347808837891
+        ],
+        [
+          389.671875,
+          612.6347808837891
+        ]
+      ]
+    },
+    {
+      "title": "A. Graph Neural Networks",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          312.275390625,
+          651.62109375
+        ],
+        [
+          419.4800109863281,
+          651.62109375
+        ],
+        [
+          419.4800109863281,
+          661.7425231933594
+        ],
+        [
+          312.275390625,
+          661.7425231933594
+        ]
+      ]
+    },
+    {
+      "title": "B. LLMs as Predictors",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          60.662109375,
+          270.63861083984375
+        ],
+        [
+          149.49447631835938,
+          270.63861083984375
+        ],
+        [
+          149.49447631835938,
+          280.6015930175781
+        ],
+        [
+          60.662109375,
+          280.6015930175781
+        ]
+      ]
+    },
+    {
+      "title": "C. Multi-Query Optimization (MQO)",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          60.064453125,
+          619.011962890625
+        ],
+        [
+          203.9946746826172,
+          619.011962890625
+        ],
+        [
+          203.9946746826172,
+          629.19140625
+        ],
+        [
+          60.064453125,
+          629.19140625
+        ]
+      ]
+    },
+    {
+      "title": "III. PRELIMINARY",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          395.23541259765625,
+          469.08984375
+        ],
+        [
+          469.95721435546875,
+          469.08984375
+        ],
+        [
+          469.95721435546875,
+          479.1595153808594
+        ],
+        [
+          395.23541259765625,
+          479.1595153808594
+        ]
+      ]
+    },
+    {
+      "title": "A. LLMs as Predictors",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          313.171875,
+          503.12109375
+        ],
+        [
+          404.015625,
+          503.12109375
+        ],
+        [
+          404.015625,
+          514.1145935058594
+        ],
+        [
+          313.171875,
+          514.1145935058594
+        ]
+      ]
+    },
+    {
+      "title": "B. Problem Formulation",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          60.36328125,
+          196.8984375
+        ],
+        [
+          155.13018798828125,
+          196.8984375
+        ],
+        [
+          155.13018798828125,
+          206.8614501953125
+        ],
+        [
+          60.36328125,
+          206.8614501953125
+        ]
+      ]
+    },
+    {
+      "title": "IV. SINGLE QUERY LEVEL ANALYSIS",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          102.19921875,
+          384.6894836425781
+        ],
+        [
+          254.5111846923828,
+          384.6894836425781
+        ],
+        [
+          254.5111846923828,
+          394.6524963378906
+        ],
+        [
+          102.19921875,
+          394.6524963378906
+        ]
+      ]
+    },
+    {
+      "title": "A. Analyzing Single Query Through Information Theory",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          59.765625,
+          441.24609375
+        ],
+        [
+          277.40655517578125,
+          441.24609375
+        ],
+        [
+          277.40655517578125,
+          452.22021484375
+        ],
+        [
+          59.765625,
+          452.22021484375
+        ]
+      ]
+    },
+    {
+      "title": "B. Optimization Insights",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          58.271484375,
+          168.64727783203125
+        ],
+        [
+          154.8488311767578,
+          168.64727783203125
+        ],
+        [
+          154.8488311767578,
+          178.61029052734375
+        ],
+        [
+          58.271484375,
+          178.61029052734375
+        ]
+      ]
+    },
+    {
+      "title": "V. PROPOSED MQO STRATEGIES",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          363.375,
+          406.22418212890625
+        ],
+        [
+          499.291748046875,
+          406.22418212890625
+        ],
+        [
+          499.291748046875,
+          416.18719482421875
+        ],
+        [
+          363.375,
+          416.18719482421875
+        ]
+      ]
+    },
+    {
+      "title": "A. Token Pruning Strategy",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          313.470703125,
+          462.90234375
+        ],
+        [
+          418.060546875,
+          462.90234375
+        ],
+        [
+          418.060546875,
+          473.0555725097656
+        ],
+        [
+          313.470703125,
+          473.0555725097656
+        ]
+      ]
+    },
+    {
+      "title": "Algorithm 1 Token Pruning Strategy",
+      "heading_level": null,
+      "page_id": 5,
+      "polygon": [
+        [
+          312.873046875,
+          74.720458984375
+        ],
+        [
+          457.9442138671875,
+          74.720458984375
+        ],
+        [
+          457.9442138671875,
+          84.7744140625
+        ],
+        [
+          312.873046875,
+          84.7744140625
+        ]
+      ]
+    },
+    {
+      "title": "B. Query Boosting Strategy",
+      "heading_level": null,
+      "page_id": 5,
+      "polygon": [
+        [
+          311.677734375,
+          403.4290466308594
+        ],
+        [
+          421.15533447265625,
+          403.4290466308594
+        ],
+        [
+          421.15533447265625,
+          413.39202880859375
+        ],
+        [
+          311.677734375,
+          413.39202880859375
+        ]
+      ]
+    },
+    {
+      "title": "Algorithm 2 Query Boosting Strategy",
+      "heading_level": null,
+      "page_id": 6,
+      "polygon": [
+        [
+          59.16796875,
+          74.42767333984375
+        ],
+        [
+          208.37005615234375,
+          74.42767333984375
+        ],
+        [
+          208.37005615234375,
+          84.48162841796875
+        ],
+        [
+          59.16796875,
+          84.48162841796875
+        ]
+      ]
+    },
+    {
+      "title": "C. A Running Example",
+      "heading_level": null,
+      "page_id": 6,
+      "polygon": [
+        [
+          59.466796875,
+          610.4288940429688
+        ],
+        [
+          150.44288635253906,
+          610.4288940429688
+        ],
+        [
+          150.44288635253906,
+          620.3918914794922
+        ],
+        [
+          59.466796875,
+          620.3918914794922
+        ]
+      ]
+    },
+    {
+      "title": "VI. EXPERIMENTS",
+      "heading_level": null,
+      "page_id": 6,
+      "polygon": [
+        [
+          392.361328125,
+          611.3884582519531
+        ],
+        [
+          469.98016357421875,
+          611.3884582519531
+        ],
+        [
+          469.98016357421875,
+          621.3514556884766
+        ],
+        [
+          392.361328125,
+          621.3514556884766
+        ]
+      ]
+    },
+    {
+      "title": "A. Experimental Settings",
+      "heading_level": null,
+      "page_id": 7,
+      "polygon": [
+        [
+          58.869140625,
+          204.1875
+        ],
+        [
+          156.94435119628906,
+          204.1875
+        ],
+        [
+          156.94435119628906,
+          214.841064453125
+        ],
+        [
+          58.869140625,
+          214.841064453125
+        ]
+      ]
+    },
+    {
+      "title": "B. Effectiveness of the Token Pruning Strategy Across Differ-\nent Benchmark Methods (Q1)",
+      "heading_level": null,
+      "page_id": 7,
+      "polygon": [
+        [
+          312.57421875,
+          328.1045227050781
+        ],
+        [
+          550.3212890625,
+          328.1045227050781
+        ],
+        [
+          550.3212890625,
+          349.3052062988281
+        ],
+        [
+          312.57421875,
+          349.3052062988281
+        ]
+      ]
+    },
+    {
+      "title": "C. Effectiveness of the Token Pruning Strategy Under Differ-\nent Token Budgets (Q2)",
+      "heading_level": null,
+      "page_id": 7,
+      "polygon": [
+        [
+          311.37890625,
+          630.5852661132812
+        ],
+        [
+          550.3212280273438,
+          630.5852661132812
+        ],
+        [
+          550.3212280273438,
+          651.7869110107422
+        ],
+        [
+          311.37890625,
+          651.7869110107422
+        ]
+      ]
+    },
+    {
+      "title": "TABLE II\nSTATISTICS OF DATASETS.",
+      "heading_level": null,
+      "page_id": 8,
+      "polygon": [
+        [
+          259.98046875,
+          71.9296875
+        ],
+        [
+          343.9013671875,
+          71.9296875
+        ],
+        [
+          343.9013671875,
+          88.67694091796875
+        ],
+        [
+          259.98046875,
+          88.67694091796875
+        ]
+      ]
+    },
+    {
+      "title": "TABLE III\nPROMPT TEMPLATES USED FOR QUERYING LLMS.",
+      "heading_level": null,
+      "page_id": 8,
+      "polygon": [
+        [
+          95.55003356933594,
+          277.6640625
+        ],
+        [
+          258.41412353515625,
+          277.6640625
+        ],
+        [
+          258.41412353515625,
+          296.14337158203125
+        ],
+        [
+          95.55003356933594,
+          296.14337158203125
+        ]
+      ]
+    },
+    {
+      "title": "vanilla zero-shot",
+      "heading_level": null,
+      "page_id": 8,
+      "polygon": [
+        [
+          64.54318237304688,
+          309.375
+        ],
+        [
+          117.02159118652344,
+          309.375
+        ],
+        [
+          117.02159118652344,
+          317.2204284667969
+        ],
+        [
+          64.54318237304688,
+          317.2204284667969
+        ]
+      ]
+    },
+    {
+      "title": "1-hop random, 2-hop random, SNS",
+      "heading_level": null,
+      "page_id": 8,
+      "polygon": [
+        [
+          64.248046875,
+          361.58203125
+        ],
+        [
+          177.62046813964844,
+          361.58203125
+        ],
+        [
+          177.62046813964844,
+          370.9457092285156
+        ],
+        [
+          64.248046875,
+          370.9457092285156
+        ]
+      ]
+    },
+    {
+      "title": "D. Token Reduction Potential of Token Pruning (Q3)",
+      "heading_level": null,
+      "page_id": 8,
+      "polygon": [
+        [
+          311.37890625,
+          515.1112670898438
+        ],
+        [
+          518.7927856445312,
+          515.1112670898438
+        ],
+        [
+          518.7927856445312,
+          525.0742492675781
+        ],
+        [
+          311.37890625,
+          525.0742492675781
+        ]
+      ]
+    },
+    {
+      "title": "E. Effectiveness of the Text-Inadequacy Measure (Q4)",
+      "heading_level": null,
+      "page_id": 9,
+      "polygon": [
+        [
+          59.765625,
+          549.52734375
+        ],
+        [
+          270.140625,
+          549.52734375
+        ],
+        [
+          270.140625,
+          560.4483795166016
+        ],
+        [
+          59.765625,
+          560.4483795166016
+        ]
+      ]
+    },
+    {
+      "title": "F. Effectiveness of the Query Scheduling Algorithm in Enhanc-\ning Pseudo-label Utilization (Q5)",
+      "heading_level": null,
+      "page_id": 9,
+      "polygon": [
+        [
+          312.57421875,
+          550.30078125
+        ],
+        [
+          549.9468383789062,
+          550.30078125
+        ],
+        [
+          549.9468383789062,
+          571.7546997070312
+        ],
+        [
+          312.57421875,
+          571.7546997070312
+        ]
+      ]
+    },
+    {
+      "title": "G. Effectiveness of the Query Boosting Strategy Across Dif-\nferent Benchmark Methods (Q6)",
+      "heading_level": null,
+      "page_id": 10,
+      "polygon": [
+        [
+          60.32522964477539,
+          512.5758666992188
+        ],
+        [
+          296.32879638671875,
+          512.5758666992188
+        ],
+        [
+          296.32879638671875,
+          533.7765197753906
+        ],
+        [
+          60.32522964477539,
+          533.7765197753906
+        ]
+      ]
+    },
+    {
+      "title": "H. Effect of the Two Strategies Applied Jointly (Q7)",
+      "heading_level": null,
+      "page_id": 10,
+      "polygon": [
+        [
+          311.9765625,
+          422.68359375
+        ],
+        [
+          516.3797607421875,
+          422.68359375
+        ],
+        [
+          516.3797607421875,
+          433.45501708984375
+        ],
+        [
+          311.9765625,
+          433.45501708984375
+        ]
+      ]
+    },
+    {
+      "title": "I. Effectiveness of the Two Strategies on Instruction Tuning-\nBased Methods (Q8)",
+      "heading_level": null,
+      "page_id": 11,
+      "polygon": [
+        [
+          60.36328125,
+          291.19921875
+        ],
+        [
+          296.87200927734375,
+          291.19921875
+        ],
+        [
+          296.87200927734375,
+          313.38446044921875
+        ],
+        [
+          60.36328125,
+          313.38446044921875
+        ]
+      ]
+    },
+    {
+      "title": "J. Effectiveness of Our Strategies in Link Prediction Task (Q9)",
+      "heading_level": null,
+      "page_id": 11,
+      "polygon": [
+        [
+          59.16796875,
+          628.9839630126953
+        ],
+        [
+          297.0710754394531,
+          628.9839630126953
+        ],
+        [
+          297.0710754394531,
+          638.9469604492188
+        ],
+        [
+          59.16796875,
+          638.9469604492188
+        ]
+      ]
+    },
+    {
+      "title": "VII. CONCLUSION",
+      "heading_level": null,
+      "page_id": 11,
+      "polygon": [
+        [
+          394.3218078613281,
+          307.3865966796875
+        ],
+        [
+          470.654296875,
+          307.3865966796875
+        ],
+        [
+          470.654296875,
+          317.349609375
+        ],
+        [
+          394.3218078613281,
+          317.349609375
+        ]
+      ]
+    },
+    {
+      "title": "ACKNOWLEDGMENT",
+      "heading_level": null,
+      "page_id": 11,
+      "polygon": [
+        [
+          391.27435302734375,
+          580.46484375
+        ],
+        [
+          473.34375,
+          580.46484375
+        ],
+        [
+          473.34375,
+          592.5321502685547
+        ],
+        [
+          391.27435302734375,
+          592.5321502685547
+        ]
+      ]
+    },
+    {
+      "title": "REFERENCES",
+      "heading_level": null,
+      "page_id": 12,
+      "polygon": [
+        [
+          150.908203125,
+          71.54296875
+        ],
+        [
+          204.85572814941406,
+          71.54296875
+        ],
+        [
+          204.85572814941406,
+          81.48052978515625
+        ],
+        [
+          150.908203125,
+          81.48052978515625
+        ]
+      ]
+    }
+  ],
+  "page_stats": [
+    {
+      "page_id": 0,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          256
+        ],
+        [
+          "Line",
+          111
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "PageFooter",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "Footnote",
+          1
+        ],
+        [
+          "Picture",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "PictureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 1,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          229
+        ],
+        [
+          "Line",
+          111
+        ],
+        [
+          "Text",
+          9
+        ],
+        [
+          "ListItem",
+          3
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "PageFooter",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 2,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          427
+        ],
+        [
+          "Line",
+          115
+        ],
+        [
+          "TableCell",
+          8
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "SectionHeader",
+          4
+        ],
+        [
+          "PageFooter",
+          2
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 3,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          1029
+        ],
+        [
+          "Line",
+          182
+        ],
+        [
+          "Text",
+          18
+        ],
+        [
+          "Equation",
+          6
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "PageFooter",
+          2
+        ],
+        [
+          "Picture",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "PictureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 4,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          547
+        ],
+        [
+          "Line",
+          145
+        ],
+        [
+          "Text",
+          12
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "PageFooter",
+          2
+        ],
+        [
+          "Equation",
+          1
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 5,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          791
+        ],
+        [
+          "Line",
+          158
+        ],
+        [
+          "ListItem",
+          15
+        ],
+        [
+          "Text",
+          12
+        ],
+        [
+          "Equation",
+          4
+        ],
+        [
+          "Figure",
+          2
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "PageFooter",
+          2
+        ],
+        [
+          "FigureGroup",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 6,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          932
+        ],
+        [
+          "Line",
+          151
+        ],
+        [
+          "Text",
+          8
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "ListItem",
+          2
+        ],
+        [
+          "PageFooter",
+          2
+        ],
+        [
+          "Code",
+          1
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 7,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          335
+        ],
+        [
+          "Line",
+          114
+        ],
+        [
+          "ListItem",
+          8
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "ListGroup",
+          3
+        ],
+        [
+          "PageFooter",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 8,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          417
+        ],
+        [
+          "TableCell",
+          114
+        ],
+        [
+          "Line",
+          87
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "SectionHeader",
+          5
+        ],
+        [
+          "Table",
+          2
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "PageFooter",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 9,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          369
+        ],
+        [
+          "Line",
+          127
+        ],
+        [
+          "TableCell",
+          95
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "Caption",
+          3
+        ],
+        [
+          "Table",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "PageFooter",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 10,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          509
+        ],
+        [
+          "TableCell",
+          121
+        ],
+        [
+          "Line",
+          114
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "Table",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "PageFooter",
+          2
+        ],
+        [
+          "TableGroup",
+          2
+        ],
+        [
+          "Footnote",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 11,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          364
+        ],
+        [
+          "Line",
+          114
+        ],
+        [
+          "TableCell",
+          66
+        ],
+        [
+          "Text",
+          8
+        ],
+        [
+          "SectionHeader",
+          4
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "Table",
+          2
+        ],
+        [
+          "PageFooter",
+          2
+        ],
+        [
+          "TableGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 12,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          401
+        ],
+        [
+          "Line",
+          148
+        ],
+        [
+          "ListItem",
+          39
+        ],
+        [
+          "PageFooter",
+          2
+        ],
+        [
+          "ListGroup",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 13,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          165
+        ],
+        [
+          "Line",
+          62
+        ],
+        [
+          "ListItem",
+          17
+        ],
+        [
+          "PageFooter",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    }
+  ],
+  "debug_data_path": "debug_data/[2025-ICDE]Boosting with Fewer Tokens- Multi-Query Optimization for LLMs Using Node Text and Neighbor Cues "
+}

@@ -1,0 +1,1057 @@
+{
+  "table_of_contents": [
+    {
+      "title": "Enhancing Small Language Models for Graph Tasks Through\nGraph Encoder Integration",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          35.715938568115234,
+          113.8837890625
+        ],
+        [
+          538.3185424804688,
+          113.8837890625
+        ],
+        [
+          538.3185424804688,
+          153.5064697265625
+        ],
+        [
+          35.715938568115234,
+          153.5064697265625
+        ]
+      ]
+    },
+    {
+      "title": "1. Introduction",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          166.169921875,
+          623.6884765625
+        ],
+        [
+          248.236328125,
+          623.6884765625
+        ],
+        [
+          248.236328125,
+          637.3979644775391
+        ],
+        [
+          166.169921875,
+          637.3979644775391
+        ]
+      ]
+    },
+    {
+      "title": "2. Related Works",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          165.587890625,
+          715.7822265625
+        ],
+        [
+          258.8674621582031,
+          715.7822265625
+        ],
+        [
+          258.8674621582031,
+          729.8819732666016
+        ],
+        [
+          165.587890625,
+          729.8819732666016
+        ]
+      ]
+    },
+    {
+      "title": "2.1. Small Language Models (SLMs)",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          164.1328125,
+          735.5166015625
+        ],
+        [
+          314.7769470214844,
+          735.5166015625
+        ],
+        [
+          314.7769470214844,
+          745.5475234985352
+        ],
+        [
+          164.1328125,
+          745.5475234985352
+        ]
+      ]
+    },
+    {
+      "title": "2.2. Training Approaches for Pretrained Language Models (PLMs)",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          165.87890625,
+          249.96875
+        ],
+        [
+          434.77734375,
+          249.96875
+        ],
+        [
+          434.77734375,
+          261.3475341796875
+        ],
+        [
+          165.87890625,
+          261.3475341796875
+        ]
+      ]
+    },
+    {
+      "title": "2.3. Graph Neural Networks",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          164.1328125,
+          166.5087890625
+        ],
+        [
+          281.83062744140625,
+          166.5087890625
+        ],
+        [
+          281.83062744140625,
+          177.781494140625
+        ],
+        [
+          164.1328125,
+          177.781494140625
+        ]
+      ]
+    },
+    {
+      "title": "3. Proposed Method",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          165.87890625,
+          696.0478515625
+        ],
+        [
+          276.46484375,
+          696.0478515625
+        ],
+        [
+          276.46484375,
+          708.6719665527344
+        ],
+        [
+          165.87890625,
+          708.6719665527344
+        ]
+      ]
+    },
+    {
+      "title": "3.1. Graph Encoder Architecture",
+      "heading_level": null,
+      "page_id": 5,
+      "polygon": [
+        [
+          165.296875,
+          508.5712890625
+        ],
+        [
+          298.0696716308594,
+          508.5712890625
+        ],
+        [
+          298.0696716308594,
+          519.5085144042969
+        ],
+        [
+          165.296875,
+          519.5085144042969
+        ]
+      ]
+    },
+    {
+      "title": "3.2. SLM Integration for Node Representation",
+      "heading_level": null,
+      "page_id": 6,
+      "polygon": [
+        [
+          165.296875,
+          472.3916015625
+        ],
+        [
+          352.5054016113281,
+          472.3916015625
+        ],
+        [
+          352.5054016113281,
+          483.3355407714844
+        ],
+        [
+          165.296875,
+          483.3355407714844
+        ]
+      ]
+    },
+    {
+      "title": "4. Experiments",
+      "heading_level": null,
+      "page_id": 7,
+      "polygon": [
+        [
+          165.296875,
+          455.53515625
+        ],
+        [
+          247.4622039794922,
+          455.53515625
+        ],
+        [
+          247.4622039794922,
+          468.5639953613281
+        ],
+        [
+          165.296875,
+          468.5639953613281
+        ]
+      ]
+    },
+    {
+      "title": "4.1.1. Datasets and Baseline Models",
+      "heading_level": null,
+      "page_id": 7,
+      "polygon": [
+        [
+          164.71484375,
+          485.5478515625
+        ],
+        [
+          322.9064025878906,
+          485.5478515625
+        ],
+        [
+          322.9064025878906,
+          498.9971008300781
+        ],
+        [
+          164.71484375,
+          498.9971008300781
+        ]
+      ]
+    },
+    {
+      "title": "4.1.2. Implementation Details",
+      "heading_level": null,
+      "page_id": 8,
+      "polygon": [
+        [
+          165.296875,
+          292.7265625
+        ],
+        [
+          295.91778564453125,
+          292.7265625
+        ],
+        [
+          295.91778564453125,
+          303.30303955078125
+        ],
+        [
+          165.296875,
+          303.30303955078125
+        ]
+      ]
+    },
+    {
+      "title": "4.2. Main Results",
+      "heading_level": null,
+      "page_id": 8,
+      "polygon": [
+        [
+          165.87890625,
+          685.9339141845703
+        ],
+        [
+          239.21484375,
+          685.9339141845703
+        ],
+        [
+          239.21484375,
+          695.8965148925781
+        ],
+        [
+          165.87890625,
+          695.8965148925781
+        ]
+      ]
+    },
+    {
+      "title": "4.3. Ablation Study on Graph Encoders",
+      "heading_level": null,
+      "page_id": 10,
+      "polygon": [
+        [
+          164.1328125,
+          73.181640625
+        ],
+        [
+          325.92510986328125,
+          73.181640625
+        ],
+        [
+          325.92510986328125,
+          84.58154296875
+        ],
+        [
+          164.1328125,
+          84.58154296875
+        ]
+      ]
+    },
+    {
+      "title": "4.4. Node Classification with Different Small Language Models (SLMs)",
+      "heading_level": null,
+      "page_id": 10,
+      "polygon": [
+        [
+          164.71484375,
+          653.2900390625
+        ],
+        [
+          454.56640625,
+          653.2900390625
+        ],
+        [
+          454.56640625,
+          663.9745178222656
+        ],
+        [
+          164.71484375,
+          663.9745178222656
+        ]
+      ]
+    },
+    {
+      "title": "4.5. Comparison of Instruction-Tuned and Non-Instruction-Tuned Models",
+      "heading_level": null,
+      "page_id": 11,
+      "polygon": [
+        [
+          164.1328125,
+          656.5791015625
+        ],
+        [
+          465.6903991699219,
+          656.5791015625
+        ],
+        [
+          465.6903991699219,
+          668.2775268554688
+        ],
+        [
+          164.1328125,
+          668.2775268554688
+        ]
+      ]
+    },
+    {
+      "title": "5. Conclusions",
+      "heading_level": null,
+      "page_id": 13,
+      "polygon": [
+        [
+          164.423828125,
+          139.3740234375
+        ],
+        [
+          246.792724609375,
+          139.3740234375
+        ],
+        [
+          246.792724609375,
+          152.86895751953125
+        ],
+        [
+          164.423828125,
+          152.86895751953125
+        ]
+      ]
+    },
+    {
+      "title": "References",
+      "heading_level": null,
+      "page_id": 14,
+      "polygon": [
+        [
+          34.630859375,
+          157.105712890625
+        ],
+        [
+          95.48002624511719,
+          157.105712890625
+        ],
+        [
+          95.48002624511719,
+          169.0609130859375
+        ],
+        [
+          34.630859375,
+          169.0609130859375
+        ]
+      ]
+    }
+  ],
+  "page_stats": [
+    {
+      "page_id": 0,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          172
+        ],
+        [
+          "Line",
+          64
+        ],
+        [
+          "Text",
+          9
+        ],
+        [
+          "Picture",
+          3
+        ],
+        [
+          "ListItem",
+          3
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "PageFooter",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 1,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          136
+        ],
+        [
+          "Line",
+          50
+        ],
+        [
+          "Text",
+          9
+        ],
+        [
+          "ListItem",
+          3
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ],
+        [
+          "Reference",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 2,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          153
+        ],
+        [
+          "Line",
+          50
+        ],
+        [
+          "Text",
+          9
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 3,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          126
+        ],
+        [
+          "Line",
+          49
+        ],
+        [
+          "Text",
+          10
+        ],
+        [
+          "SectionHeader",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 4,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          123
+        ],
+        [
+          "Line",
+          49
+        ],
+        [
+          "Text",
+          8
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "Reference",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 5,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          202
+        ],
+        [
+          "Line",
+          40
+        ],
+        [
+          "Text",
+          5
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "Equation",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ],
+        [
+          "Reference",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 6,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          321
+        ],
+        [
+          "Line",
+          76
+        ],
+        [
+          "Text",
+          11
+        ],
+        [
+          "Equation",
+          6
+        ],
+        [
+          "SectionHeader",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 7,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          138
+        ],
+        [
+          "Line",
+          51
+        ],
+        [
+          "Text",
+          9
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "Equation",
+          1
+        ],
+        [
+          "Reference",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 8,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          195
+        ],
+        [
+          "Line",
+          63
+        ],
+        [
+          "Text",
+          11
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "Equation",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 9,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          104
+        ],
+        [
+          "TableCell",
+          50
+        ],
+        [
+          "Line",
+          49
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ],
+        [
+          "Reference",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 10,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          111
+        ],
+        [
+          "Line",
+          46
+        ],
+        [
+          "TableCell",
+          17
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ],
+        [
+          "Reference",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 11,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          112
+        ],
+        [
+          "Line",
+          50
+        ],
+        [
+          "TableCell",
+          40
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ],
+        [
+          "Reference",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 12,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          70
+        ],
+        [
+          "Line",
+          27
+        ],
+        [
+          "Text",
+          4
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ],
+        [
+          "Reference",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 13,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          114
+        ],
+        [
+          "Line",
+          49
+        ],
+        [
+          "Text",
+          9
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "Reference",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 14,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          237
+        ],
+        [
+          "Line",
+          54
+        ],
+        [
+          "ListItem",
+          22
+        ],
+        [
+          "Reference",
+          21
+        ],
+        [
+          "Text",
+          3
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 15,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          283
+        ],
+        [
+          "Line",
+          53
+        ],
+        [
+          "ListItem",
+          25
+        ],
+        [
+          "Reference",
+          23
+        ],
+        [
+          "Text",
+          3
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    }
+  ],
+  "debug_data_path": "debug_data/[2025-AppliedSciences]Enhancing Small Language Models for Graph Tasks Through Graph Encoder Integration"
+}

@@ -1,0 +1,1299 @@
+{
+  "table_of_contents": [
+    {
+      "title": "ReaLM: Residual Quantization Bridging Knowledge Graph\nEmbeddings and Large Language Models",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          75.3046875,
+          82.76910400390625
+        ],
+        [
+          536.0581665039062,
+          82.76910400390625
+        ],
+        [
+          536.0581665039062,
+          119.90948486328125
+        ],
+        [
+          75.3046875,
+          119.90948486328125
+        ]
+      ]
+    },
+    {
+      "title": "Abstract",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          51.3984375,
+          245.1796875
+        ],
+        [
+          95.625,
+          245.1796875
+        ],
+        [
+          95.625,
+          256.14105224609375
+        ],
+        [
+          51.3984375,
+          256.14105224609375
+        ]
+      ]
+    },
+    {
+      "title": "Keywords",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          53.490234375,
+          514.4225463867188
+        ],
+        [
+          103.095703125,
+          514.4225463867188
+        ],
+        [
+          103.095703125,
+          525.3316345214844
+        ],
+        [
+          53.490234375,
+          525.3316345214844
+        ]
+      ]
+    },
+    {
+      "title": "1 Introduction",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          53.79800033569336,
+          575.8175506591797
+        ],
+        [
+          133.3798828125,
+          575.8175506591797
+        ],
+        [
+          133.3798828125,
+          586.7266540527344
+        ],
+        [
+          53.79800033569336,
+          586.7266540527344
+        ]
+      ]
+    },
+    {
+      "title": "2 Related Work",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          316.16015625,
+          215.7890625
+        ],
+        [
+          402.5550842285156,
+          215.7890625
+        ],
+        [
+          402.5550842285156,
+          227.19964599609375
+        ],
+        [
+          316.16015625,
+          227.19964599609375
+        ]
+      ]
+    },
+    {
+      "title": "2.1 Traditional Embedding-based KGC Models",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          317.35546875,
+          231.64453125
+        ],
+        [
+          553.493408203125,
+          231.64453125
+        ],
+        [
+          553.493408203125,
+          242.89068603515625
+        ],
+        [
+          317.35546875,
+          242.89068603515625
+        ]
+      ]
+    },
+    {
+      "title": "2.2 Quantization-based and Parameter-efficient\nKGC Models",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          317.953125,
+          496.93359375
+        ],
+        [
+          558.1585693359375,
+          496.93359375
+        ],
+        [
+          558.1585693359375,
+          520.97265625
+        ],
+        [
+          317.953125,
+          520.97265625
+        ]
+      ]
+    },
+    {
+      "title": "2.3 LLM-Based KGC Models",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          53.7890625,
+          120.65625
+        ],
+        [
+          198.421875,
+          120.65625
+        ],
+        [
+          198.421875,
+          131.931640625
+        ],
+        [
+          53.7890625,
+          131.931640625
+        ]
+      ]
+    },
+    {
+      "title": "3 Preliminaries",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          53.19140625,
+          530.96484375
+        ],
+        [
+          137.7871551513672,
+          530.96484375
+        ],
+        [
+          137.7871551513672,
+          542.8906860351562
+        ],
+        [
+          53.19140625,
+          542.8906860351562
+        ]
+      ]
+    },
+    {
+      "title": "4 Methodology",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          314.3671875,
+          117.94921875
+        ],
+        [
+          399.8168640136719,
+          117.94921875
+        ],
+        [
+          399.8168640136719,
+          129.50164794921875
+        ],
+        [
+          314.3671875,
+          129.50164794921875
+        ]
+      ]
+    },
+    {
+      "title": "4.1 Knowledge Graph Semantic Extraction",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          317.35546875,
+          231.2315673828125
+        ],
+        [
+          534.762451171875,
+          231.2315673828125
+        ],
+        [
+          534.762451171875,
+          242.14068603515625
+        ],
+        [
+          317.35546875,
+          242.14068603515625
+        ]
+      ]
+    },
+    {
+      "title": "4.2 Residual Vector Quantization of Semantic\nEmbeddings",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          317.953125,
+          604.44140625
+        ],
+        [
+          548.7697143554688,
+          604.44140625
+        ],
+        [
+          548.7697143554688,
+          630.0376739501953
+        ],
+        [
+          317.953125,
+          630.0376739501953
+        ]
+      ]
+    },
+    {
+      "title": "4.3 Fine-tuning LLMs with Quantized Tokens",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          314.96484375,
+          493.4025573730469
+        ],
+        [
+          548.27880859375,
+          493.4025573730469
+        ],
+        [
+          548.27880859375,
+          504.3116455078125
+        ],
+        [
+          314.96484375,
+          504.3116455078125
+        ]
+      ]
+    },
+    {
+      "title": "4.4 Ontology-Guided Class Integration",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          53.19140625,
+          397.93359375
+        ],
+        [
+          251.61270141601562,
+          397.93359375
+        ],
+        [
+          251.61270141601562,
+          409.02862548828125
+        ],
+        [
+          53.19140625,
+          409.02862548828125
+        ]
+      ]
+    },
+    {
+      "title": "5 Experiments",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          53.490234375,
+          663.4885711669922
+        ],
+        [
+          133.4998779296875,
+          663.4885711669922
+        ],
+        [
+          133.4998779296875,
+          674.3976745605469
+        ],
+        [
+          53.490234375,
+          674.3976745605469
+        ]
+      ]
+    },
+    {
+      "title": "5.1 Experimental Setup",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          317.9549865722656,
+          175.81756591796875
+        ],
+        [
+          441.0703125,
+          175.81756591796875
+        ],
+        [
+          441.0703125,
+          186.7266845703125
+        ],
+        [
+          317.9549865722656,
+          186.7266845703125
+        ]
+      ]
+    },
+    {
+      "title": "5.2 Link Prediction Analysis",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          317.9549865722656,
+          477.18756103515625
+        ],
+        [
+          465.873046875,
+          477.18756103515625
+        ],
+        [
+          465.873046875,
+          488.0966491699219
+        ],
+        [
+          317.9549865722656,
+          488.0966491699219
+        ]
+      ]
+    },
+    {
+      "title": "5.3 Triple Classification Analysis",
+      "heading_level": null,
+      "page_id": 6,
+      "polygon": [
+        [
+          53.79800033569336,
+          356.6395568847656
+        ],
+        [
+          225.31640625,
+          356.6395568847656
+        ],
+        [
+          225.31640625,
+          367.54864501953125
+        ],
+        [
+          53.79800033569336,
+          367.54864501953125
+        ]
+      ]
+    },
+    {
+      "title": "5.4 Quantitative Code Analysis",
+      "heading_level": null,
+      "page_id": 7,
+      "polygon": [
+        [
+          53.19140625,
+          477.1875915527344
+        ],
+        [
+          214.55859375,
+          477.1875915527344
+        ],
+        [
+          214.55859375,
+          488.0966796875
+        ],
+        [
+          53.19140625,
+          488.0966796875
+        ]
+      ]
+    },
+    {
+      "title": "5.5 LLM Semantic Alignment Analysis",
+      "heading_level": null,
+      "page_id": 7,
+      "polygon": [
+        [
+          316.16015625,
+          499.1045837402344
+        ],
+        [
+          514.7987670898438,
+          499.1045837402344
+        ],
+        [
+          514.7987670898438,
+          510.013671875
+        ],
+        [
+          316.16015625,
+          510.013671875
+        ]
+      ]
+    },
+    {
+      "title": "6 Conclusion",
+      "heading_level": null,
+      "page_id": 8,
+      "polygon": [
+        [
+          53.79800033569336,
+          119.109375
+        ],
+        [
+          126.6926040649414,
+          119.109375
+        ],
+        [
+          126.6926040649414,
+          130.43768310546875
+        ],
+        [
+          53.79800033569336,
+          130.43768310546875
+        ]
+      ]
+    },
+    {
+      "title": "References",
+      "heading_level": null,
+      "page_id": 8,
+      "polygon": [
+        [
+          52.892578125,
+          265.2890625
+        ],
+        [
+          108.14713287353516,
+          265.2890625
+        ],
+        [
+          108.14713287353516,
+          276.88873291015625
+        ],
+        [
+          52.892578125,
+          276.88873291015625
+        ]
+      ]
+    },
+    {
+      "title": "A Model Training Procedure",
+      "heading_level": null,
+      "page_id": 9,
+      "polygon": [
+        [
+          52.294921875,
+          355.39453125
+        ],
+        [
+          202.6744842529297,
+          355.39453125
+        ],
+        [
+          202.6744842529297,
+          367.46063232421875
+        ],
+        [
+          52.294921875,
+          367.46063232421875
+        ]
+      ]
+    },
+    {
+      "title": "Algorithm 1 Training Procedure of ReaLM",
+      "heading_level": null,
+      "page_id": 9,
+      "polygon": [
+        [
+          316.16015625,
+          86.10040283203125
+        ],
+        [
+          477.9690856933594,
+          86.10040283203125
+        ],
+        [
+          477.9690856933594,
+          95.11181640625
+        ],
+        [
+          316.16015625,
+          95.11181640625
+        ]
+      ]
+    },
+    {
+      "title": "B Training Setup and Computational Cost",
+      "heading_level": null,
+      "page_id": 11,
+      "polygon": [
+        [
+          52.59375,
+          119.196533203125
+        ],
+        [
+          270.140625,
+          119.196533203125
+        ],
+        [
+          270.140625,
+          130.10565185546875
+        ],
+        [
+          52.59375,
+          130.10565185546875
+        ]
+      ]
+    },
+    {
+      "title": "C Dataset Description",
+      "heading_level": null,
+      "page_id": 11,
+      "polygon": [
+        [
+          53.490234375,
+          308.98828125
+        ],
+        [
+          169.63082885742188,
+          308.98828125
+        ],
+        [
+          169.63082885742188,
+          320.0596618652344
+        ],
+        [
+          53.490234375,
+          320.0596618652344
+        ]
+      ]
+    },
+    {
+      "title": "D Quantization Process Analysis",
+      "heading_level": null,
+      "page_id": 11,
+      "polygon": [
+        [
+          53.19140625,
+          553.8995513916016
+        ],
+        [
+          222.92578125,
+          553.8995513916016
+        ],
+        [
+          222.92578125,
+          564.8086547851562
+        ],
+        [
+          53.19140625,
+          564.8086547851562
+        ]
+      ]
+    },
+    {
+      "title": "E Effect of Ontology Knowledge",
+      "heading_level": null,
+      "page_id": 11,
+      "polygon": [
+        [
+          315.5625,
+          335.28515625
+        ],
+        [
+          483.893310546875,
+          335.28515625
+        ],
+        [
+          483.893310546875,
+          346.5496520996094
+        ],
+        [
+          315.5625,
+          346.5496520996094
+        ]
+      ]
+    }
+  ],
+  "page_stats": [
+    {
+      "page_id": 0,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          261
+        ],
+        [
+          "Line",
+          105
+        ],
+        [
+          "Text",
+          11
+        ],
+        [
+          "SectionHeader",
+          4
+        ],
+        [
+          "PageHeader",
+          1
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ],
+        [
+          "Reference",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 1,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          283
+        ],
+        [
+          "Line",
+          110
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "ListItem",
+          3
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 2,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          459
+        ],
+        [
+          "Line",
+          133
+        ],
+        [
+          "Text",
+          15
+        ],
+        [
+          "SectionHeader",
+          5
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Equation",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 3,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          503
+        ],
+        [
+          "Line",
+          134
+        ],
+        [
+          "Text",
+          8
+        ],
+        [
+          "Equation",
+          5
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 4,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          402
+        ],
+        [
+          "Line",
+          118
+        ],
+        [
+          "Text",
+          15
+        ],
+        [
+          "SectionHeader",
+          4
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Equation",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 5,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          277
+        ],
+        [
+          "TableCell",
+          177
+        ],
+        [
+          "Line",
+          80
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "Table",
+          2
+        ],
+        [
+          "TableGroup",
+          2
+        ],
+        [
+          "Reference",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 6,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          370
+        ],
+        [
+          "Line",
+          122
+        ],
+        [
+          "TableCell",
+          75
+        ],
+        [
+          "Text",
+          6
+        ],
+        [
+          "Caption",
+          3
+        ],
+        [
+          "Reference",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Figure",
+          2
+        ],
+        [
+          "FigureGroup",
+          2
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 7,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          244
+        ],
+        [
+          "Line",
+          99
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "Figure",
+          2
+        ],
+        [
+          "Caption",
+          2
+        ],
+        [
+          "FigureGroup",
+          2
+        ],
+        [
+          "Reference",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 8,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          461
+        ],
+        [
+          "Line",
+          146
+        ],
+        [
+          "ListItem",
+          36
+        ],
+        [
+          "Reference",
+          36
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Text",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 9,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          627
+        ],
+        [
+          "Line",
+          142
+        ],
+        [
+          "ListItem",
+          31
+        ],
+        [
+          "Text",
+          12
+        ],
+        [
+          "Reference",
+          10
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "Equation",
+          2
+        ],
+        [
+          "ListGroup",
+          2
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 10,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          450
+        ],
+        [
+          "Line",
+          111
+        ],
+        [
+          "Text",
+          8
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Equation",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ],
+        [
+          "Reference",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 11,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          251
+        ],
+        [
+          "Line",
+          101
+        ],
+        [
+          "Text",
+          12
+        ],
+        [
+          "SectionHeader",
+          4
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ],
+        [
+          "Reference",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 12,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          51
+        ],
+        [
+          "TableCell",
+          24
+        ],
+        [
+          "Line",
+          5
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ],
+        [
+          "Reference",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 13,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "Line",
+          1
+        ],
+        [
+          "Span",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    }
+  ],
+  "debug_data_path": "debug_data/[2025-WWW]ReaLM- Residual Quantization Bridging Knowledge Graph Embeddings and Large Language Models"
+}

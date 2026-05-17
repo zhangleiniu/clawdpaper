@@ -1,0 +1,545 @@
+{
+  "table_of_contents": [
+    {
+      "title": "A Lossless Hierarchical Textual Representation for \nKnowledge Graph Encoding",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          58.5703125,
+          56.4609375
+        ],
+        [
+          558.2161254882812,
+          56.4609375
+        ],
+        [
+          558.2161254882812,
+          109.2698974609375
+        ],
+        [
+          58.5703125,
+          109.2698974609375
+        ]
+      ]
+    },
+    {
+      "title": "I. INTRODUCTION",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          129.392578125,
+          422.68359375
+        ],
+        [
+          206.64987182617188,
+          422.68359375
+        ],
+        [
+          206.64987182617188,
+          434.10369873046875
+        ],
+        [
+          129.392578125,
+          434.10369873046875
+        ]
+      ]
+    },
+    {
+      "title": "II. METHODOLOGY",
+      "heading_level": null,
+      "page_id": 0,
+      "polygon": [
+        [
+          399.2843933105469,
+          663.99609375
+        ],
+        [
+          479.91796875,
+          663.99609375
+        ],
+        [
+          479.91796875,
+          674.7339935302734
+        ],
+        [
+          399.2843933105469,
+          674.7339935302734
+        ]
+      ]
+    },
+    {
+      "title": "A. Graph Traversal",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          43.330078125,
+          344.953125
+        ],
+        [
+          126.44451904296875,
+          344.953125
+        ],
+        [
+          126.44451904296875,
+          355.712890625
+        ],
+        [
+          43.330078125,
+          355.712890625
+        ]
+      ]
+    },
+    {
+      "title": "B. Hierarchical Textual Encoding",
+      "heading_level": null,
+      "page_id": 1,
+      "polygon": [
+        [
+          44.51885986328125,
+          589.8413543701172
+        ],
+        [
+          184.67578125,
+          589.8413543701172
+        ],
+        [
+          184.67578125,
+          601.34765625
+        ],
+        [
+          44.51885986328125,
+          601.34765625
+        ]
+      ]
+    },
+    {
+      "title": "",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          49.60546875,
+          60.328125
+        ],
+        [
+          273.12890625,
+          60.328125
+        ],
+        [
+          273.12890625,
+          69.609375
+        ],
+        [
+          49.60546875,
+          69.609375
+        ]
+      ]
+    },
+    {
+      "title": "III. EXPERIMENTS",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          129.69140625,
+          428.87109375
+        ],
+        [
+          204.2342987060547,
+          428.87109375
+        ],
+        [
+          204.2342987060547,
+          440.46832275390625
+        ],
+        [
+          129.69140625,
+          440.46832275390625
+        ]
+      ]
+    },
+    {
+      "title": "A. Experimental Setup",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          313.171875,
+          54.9140625
+        ],
+        [
+          408.796875,
+          54.9140625
+        ],
+        [
+          408.796875,
+          65.56561279296875
+        ],
+        [
+          313.171875,
+          65.56561279296875
+        ]
+      ]
+    },
+    {
+      "title": "B. Experimental Results",
+      "heading_level": null,
+      "page_id": 2,
+      "polygon": [
+        [
+          313.470703125,
+          490.5339660644531
+        ],
+        [
+          414.576904296875,
+          490.5339660644531
+        ],
+        [
+          414.576904296875,
+          500.5539855957031
+        ],
+        [
+          313.470703125,
+          500.5539855957031
+        ]
+      ]
+    },
+    {
+      "title": "IV. CONCLUSION",
+      "heading_level": null,
+      "page_id": 3,
+      "polygon": [
+        [
+          402.22265625,
+          568.08984375
+        ],
+        [
+          473.04180908203125,
+          568.08984375
+        ],
+        [
+          473.04180908203125,
+          579.3636932373047
+        ],
+        [
+          402.22265625,
+          579.3636932373047
+        ]
+      ]
+    },
+    {
+      "title": "ACKNOWLEDGMENT",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          129.990234375,
+          156.62109375
+        ],
+        [
+          211.869140625,
+          156.62109375
+        ],
+        [
+          211.869140625,
+          166.876953125
+        ],
+        [
+          129.990234375,
+          166.876953125
+        ]
+      ]
+    },
+    {
+      "title": "REFERENCES",
+      "heading_level": null,
+      "page_id": 4,
+      "polygon": [
+        [
+          144.03515625,
+          202.20416259765625
+        ],
+        [
+          196.4364776611328,
+          202.20416259765625
+        ],
+        [
+          196.4364776611328,
+          212.22418212890625
+        ],
+        [
+          144.03515625,
+          212.22418212890625
+        ]
+      ]
+    }
+  ],
+  "page_stats": [
+    {
+      "page_id": 0,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          279
+        ],
+        [
+          "Line",
+          121
+        ],
+        [
+          "Text",
+          13
+        ],
+        [
+          "SectionHeader",
+          3
+        ],
+        [
+          "PageHeader",
+          2
+        ],
+        [
+          "ListItem",
+          2
+        ],
+        [
+          "Footnote",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "ListGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 1,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          412
+        ],
+        [
+          "Line",
+          96
+        ],
+        [
+          "Text",
+          14
+        ],
+        [
+          "ListItem",
+          6
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          2
+        ],
+        [
+          "Figure",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "Equation",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "FigureGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 2,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          246
+        ],
+        [
+          "Line",
+          85
+        ],
+        [
+          "TableCell",
+          18
+        ],
+        [
+          "Text",
+          7
+        ],
+        [
+          "ListItem",
+          5
+        ],
+        [
+          "SectionHeader",
+          4
+        ],
+        [
+          "ListGroup",
+          2
+        ],
+        [
+          "Code",
+          1
+        ],
+        [
+          "Caption",
+          1
+        ],
+        [
+          "Table",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ],
+        [
+          "TableGroup",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 3,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          398
+        ],
+        [
+          "Line",
+          99
+        ],
+        [
+          "TableCell",
+          75
+        ],
+        [
+          "Text",
+          11
+        ],
+        [
+          "Caption",
+          3
+        ],
+        [
+          "Table",
+          3
+        ],
+        [
+          "TableGroup",
+          3
+        ],
+        [
+          "SectionHeader",
+          1
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    },
+    {
+      "page_id": 4,
+      "text_extraction_method": "pdftext",
+      "block_counts": [
+        [
+          "Span",
+          241
+        ],
+        [
+          "Line",
+          83
+        ],
+        [
+          "ListItem",
+          17
+        ],
+        [
+          "Text",
+          3
+        ],
+        [
+          "SectionHeader",
+          2
+        ],
+        [
+          "ListGroup",
+          2
+        ],
+        [
+          "PageFooter",
+          1
+        ]
+      ],
+      "block_metadata": {
+        "llm_request_count": 0,
+        "llm_error_count": 0,
+        "llm_tokens_used": 0,
+        "previous_text": "",
+        "previous_type": "",
+        "previous_order": 0
+      }
+    }
+  ],
+  "debug_data_path": "debug_data/[2025-MLCIPR]A Lossless Hierarchical Textual Representation for Knowledge Graph Encoding "
+}
